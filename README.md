@@ -23,8 +23,9 @@ schematics.
 | ELEGOO ESP-WROOM-32 dev board, 30-pin, micro-USB | 3 | U1 | [Ubuy](https://www.ubuy.co.nl/en/productuk/MVNSF5SS0-2pcs-esp-wroom-32-development) |
 | GY-291 ADXL345 accelerometer | 1 | U2 (main) | [RobotShop UK](https://uk.robotshop.com/products/cytron-adxl345-3-axis-accelerometer-breakout-gy-291) |
 | Adafruit Audio FX Mini Sound Board | 1 | U3 (main) | [Pimoroni](https://shop.pimoroni.com/products/adafruit-audio-fx-mini-sound-board-wav-ogg-trigger?variant=1107534017), [Adafruit 2342 (2 MB)](https://www.adafruit.com/product/2342), [Adafruit 2341 (16 MB)](https://www.adafruit.com/product/2341) |
+| Hailege PAM8302 2.5 W mono class D amplifier | 1 | U4 (main) | No product link yet. [Adafruit's guide to this design](https://learn.adafruit.com/adafruit-pam8302-mono-2-5w-class-d-audio-amplifier.md?view=all) |
 | MG996R metal gear servo, 180° | 1 | J2 (main) | [The Pi Hut](https://thepihut.com/products/towerpro-servo-motor-mg996r-metal-gear-180) |
-| Adjustable boost module, 22 µH, MT3608 type | 1 | J4, J5 (main) | [Amazon UK](https://www.amazon.co.uk/gp/product/B0C5HXZ6HT/) |
+| Adjustable boost module, 22 µH, MT3608 type | 1 | U5 (main) | [Amazon UK](https://www.amazon.co.uk/gp/product/B0C5HXZ6HT/) |
 | Flexible silicone neon-like LED strip, 12 V, 1 m | 1 | J6 (main) | [The Pi Hut](https://thepihut.com/products/flexible-silicone-neon-like-led-strip-1-meter-1), [Adafruit 3860 (red)](https://www.adafruit.com/product/3860) |
 | PIR motion sensor, HW-416A | 2 | J1 (node) | [The Pi Hut](https://thepihut.com/products/pir-motion-sensor-module) |
 
@@ -40,12 +41,13 @@ schematics.
 
 | Part | Qty | Ref | Link |
 |---|---|---|---|
-| 2-way screw terminal, 5.08 mm, Phoenix MKDS 1,5/2-5,08 | 4 | J1, J4, J5, J6 (main) | [RS UK](https://uk.rs-online.com/p/pcb-terminal-blocks/1930564) |
+| 2-way screw terminal, 5.08 mm, Phoenix MKDS 1,5/2-5,08 | 2 | J1, J6 (main) | [RS UK](https://uk.rs-online.com/p/pcb-terminal-blocks/1930564) |
 | 1x15 female header, 2.54 mm | 6 | U1 (main and nodes) | [Bits & Parts](https://www.bitsandparts.nl/en/header-pin-socket-female-1x15-pins-p1901840) |
 | 1x11 female header, 2.54 mm | 2 | U3 (main) | [Pololu 1021](https://www.pololu.com/product/1021) |
 | 1x8 female header, 2.54 mm | 1 | U2 (main) | [Pololu 1018](https://www.pololu.com/product/1018) |
+| 1x5 female header, 2.54 mm | 1 | U4 (main) | [Pololu 1015](https://www.pololu.com/product/1015) |
 | 1x3 female header, 2.54 mm | 2 | J1 (node) | [Pololu 1013](https://www.pololu.com/product/1013) |
-| Male pin header strip, 2.54 mm, break to 1x3 and 1x2 | 1 | J2, J3 (main) | [Pimoroni](https://shop.pimoroni.com/products/break-away-headers) |
+| Male pin header strip, 2.54 mm, break to 1x3 | 1 | J2 (main) | [Pimoroni](https://shop.pimoroni.com/products/break-away-headers) |
 
 ### Power and speaker
 
@@ -53,7 +55,7 @@ schematics.
 |---|---|---|---|
 | USB power bank, 5 V at 3 A or more from one port | 1 | J1 (main) | Not chosen yet |
 | Micro-USB power adapter, 5 V | 2 | Sensor nodes | [The Pi Hut power supplies](https://thepihut.com/collections/raspberry-pi-power-supplies) |
-| Small 8 Ω speaker | 1 | J3 (main) | Reusing one of an existing stereo pair |
+| Small 8 Ω speaker | 1 | Wired to the U4 terminal | Reusing one of an existing stereo pair |
 
 ### Notes on these links
 
@@ -62,5 +64,7 @@ schematics.
 - The GY-291 listing is one seller's version of a common module, so check the pin order
   matches `GND`, `VCC`, `CS`, `INT1`, `INT2`, `SDO`, `SDA`, `SCL`.
 - The PIR listing doesn't name the HW-416A. Check its pin order under the dome.
+- The boost module and amplifier footprints use estimated dimensions. Print the PCB 1:1
+  and check the real modules against it before ordering.
 - The TIP120 is listed as obsolete at DigiKey, though it is still widely sold.
 - These listings were found on 2026-11-09, and stock and URLs may change.

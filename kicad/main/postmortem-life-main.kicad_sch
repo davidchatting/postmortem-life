@@ -205,148 +205,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x02"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "J"
-				(at 0 2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x02"
-				(at 0 -5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Conn_01x02_1_1"
-				(rectangle
-					(start -1.27 1.27)
-					(end 1.27 -3.81)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Connector_Generic:Conn_01x03"
 			(pin_names
 				(offset 1.016)
@@ -2590,6 +2448,304 @@
 				)
 			)
 		)
+		(symbol "postmortem-life-main:MT3608_Boost_Module"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -7.62 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "MT3608_Boost_Module"
+				(at -7.62 -6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "postmortem-life-main:MT3608_Boost_Module"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "MT3608-type adjustable boost module, mounted on the PCB through its four holes"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MT3608_Boost_Module_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "MT3608_Boost_Module_1_1"
+				(pin power_in line
+					(at -10.16 1.27 0)
+					(length 2.54)
+					(name "VIN+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -10.16 -1.27 0)
+					(length 2.54)
+					(name "VIN-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 10.16 1.27 180)
+					(length 2.54)
+					(name "VOUT+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 10.16 -1.27 180)
+					(length 2.54)
+					(name "VOUT-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "postmortem-life-main:PAM8302_Amp"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -7.62 10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "PAM8302_Amp"
+				(at -7.62 -10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "postmortem-life-main:PAM8302_Socket"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "PAM8302 2.5 W mono class D amplifier module (Hailege), on a 1x5 socket. Speaker wires to its own terminal."
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PAM8302_Amp_0_1"
+				(rectangle
+					(start -7.62 8.89)
+					(end 7.62 -8.89)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "PAM8302_Amp_1_1"
+				(pin input line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "A+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "A-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "SD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "Vin"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "Gnd"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 		(symbol "power:+12V"
 			(power)
 			(pin_numbers
@@ -3191,163 +3347,161 @@
 		(at 40.64 40.64)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "09a1b121-590d-53e4-8da3-e8402fd4b087")
+		(uuid "39e5e9b8-74c0-523d-8064-6d1384042bbb")
 	)
 	(junction
 		(at 40.64 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2a7816e6-2309-50dc-8a45-c5e6a34d8b5e")
-	)
-	(junction
-		(at 158.75 134.62)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bdbe5ada-52eb-5b2c-863d-72d84a86f2e2")
+		(uuid "08f640ae-bcf8-5e62-b172-55f50321cf2f")
 	)
 	(no_connect
 		(at 60.96 76.2)
-		(uuid "176fed14-287d-5c66-8ecb-2e77ac412ba9")
+		(uuid "6decd012-e268-55be-a348-f72d1e802021")
 	)
 	(no_connect
 		(at 60.96 78.74)
-		(uuid "ecc21da3-f5ae-5beb-9a18-f1af1fb32a3b")
+		(uuid "4537c215-93de-5416-8fa6-d166c4536a23")
 	)
 	(no_connect
 		(at 60.96 81.28)
-		(uuid "1c8fd824-1629-588d-b39c-e9c03bd4d882")
+		(uuid "0c7562b1-1951-5fc7-8cbb-d4bf1fb7de80")
 	)
 	(no_connect
 		(at 60.96 83.82)
-		(uuid "a4b20c97-50e8-59ae-a964-dd1cddfcb52c")
+		(uuid "3cc85687-60e4-5500-9f08-f3cd8203ce4a")
 	)
 	(no_connect
 		(at 124.46 67.31)
-		(uuid "fb95cfa1-952a-5ebd-906b-e7f634e3c47f")
+		(uuid "841ceceb-d2a1-575f-8f8b-84f7ab19c674")
 	)
 	(no_connect
 		(at 124.46 69.85)
-		(uuid "7d872ee8-65b8-5983-b1cf-cb538c8b9fbb")
+		(uuid "8cd47e17-2397-55a2-9cd2-36e2f6f1675e")
 	)
 	(no_connect
 		(at 124.46 72.39)
-		(uuid "560f2b71-a0b3-55ab-a380-d3543f4266e9")
+		(uuid "7fd3679a-66de-5948-bfc6-0cc34aa7e042")
 	)
 	(no_connect
 		(at 124.46 74.93)
-		(uuid "a5c91b61-a989-5790-8920-d91b3235a7f2")
+		(uuid "ccf35e76-b0e7-5451-a74d-9acdcb17f740")
 	)
 	(no_connect
 		(at 124.46 77.47)
-		(uuid "8aa3cf36-e65a-513d-8686-c500cb2b5396")
+		(uuid "22350a5b-a0f2-511f-a25b-0299ce989762")
 	)
 	(no_connect
 		(at 124.46 92.71)
-		(uuid "a89e727c-7744-5dda-832d-89646d10c9d4")
+		(uuid "ada5a622-c2c0-541e-8ff0-d30693dd51c1")
 	)
 	(no_connect
 		(at 124.46 95.25)
-		(uuid "6e613549-d892-5388-a0dc-c3611f06ac33")
+		(uuid "8a9bf159-8a31-5c7b-8caf-99d069973708")
 	)
 	(no_connect
 		(at 124.46 97.79)
-		(uuid "9d5d6722-1cf2-5238-a29c-db8bd4f4a6ae")
+		(uuid "52f8131d-3842-5fb5-a042-18de4e5e2173")
 	)
 	(no_connect
 		(at 154.94 67.31)
-		(uuid "b4545a62-8593-5441-861d-92e5d9d1010a")
+		(uuid "74892455-24a3-5613-acc3-e7f926f1c9c1")
 	)
 	(no_connect
 		(at 154.94 72.39)
-		(uuid "a93443cd-e272-5fb5-8cd6-755d192b64f9")
+		(uuid "fd3857dd-514d-579b-8e9a-47a8ae744077")
 	)
 	(no_connect
 		(at 154.94 74.93)
-		(uuid "b2527fe4-a7a8-5d6a-8fca-1eb18ff55763")
+		(uuid "ae0746c8-6703-5286-9789-20a2bac1ee0d")
 	)
 	(no_connect
 		(at 154.94 80.01)
-		(uuid "e42bec2a-c919-5077-ad4a-ca6a59230345")
+		(uuid "e385daae-edce-51b6-8288-39d8b072159e")
 	)
 	(no_connect
 		(at 154.94 82.55)
-		(uuid "c80a971d-1062-5380-b6ed-91248a3ffce8")
+		(uuid "7bfa911d-da7d-5e76-9d3d-a11a50224a38")
 	)
 	(no_connect
 		(at 154.94 85.09)
-		(uuid "2b12dbfd-e42b-5d19-8f7c-4ecdbecf2475")
+		(uuid "0c51a91d-0cad-53b3-8fdc-f7ac35185b16")
 	)
 	(no_connect
 		(at 154.94 87.63)
-		(uuid "94fb8198-e821-59be-9546-336a7f426d98")
+		(uuid "f0174be8-1696-5548-a48e-f79e72230859")
 	)
 	(no_connect
 		(at 154.94 90.17)
-		(uuid "6ba87b37-4d1f-5e80-8e41-886c6beb5a01")
+		(uuid "e0344972-84e1-5032-9eb0-64cd0d81bbfa")
 	)
 	(no_connect
 		(at 154.94 92.71)
-		(uuid "edf8af1f-b8b7-53c8-8433-e3e7b667256a")
+		(uuid "de625783-6699-5d5e-8e35-049fe3acf323")
 	)
 	(no_connect
 		(at 154.94 95.25)
-		(uuid "3577ce86-083a-57de-aec7-30e53c5f617a")
+		(uuid "1b6308a5-30c9-5bd2-b8e9-f18f67c593a3")
 	)
 	(no_connect
 		(at 154.94 97.79)
-		(uuid "cc3f722f-41ff-520d-8487-464aa820659b")
+		(uuid "c551f126-ff1a-596d-8f34-e0c82566c99b")
 	)
 	(no_connect
 		(at 234.95 64.77)
-		(uuid "d3140081-6e17-509e-9aaf-56a5011b723e")
+		(uuid "7e6dfc71-dc7c-5f59-a2eb-3bec5972752e")
 	)
 	(no_connect
 		(at 234.95 67.31)
-		(uuid "92d78f8b-35b7-5a5f-92a2-1edc16971ece")
+		(uuid "616c5426-7e2d-5ff4-a6a1-5b0689b4ec94")
 	)
 	(no_connect
 		(at 234.95 69.85)
-		(uuid "61f763ba-fb0a-500e-83eb-da4c92017360")
+		(uuid "56fb75c2-8ab6-545c-923e-bb0766b654a0")
 	)
 	(no_connect
 		(at 234.95 72.39)
-		(uuid "2cfaaf6e-3654-58a3-a3c4-cd1ba5b08f89")
+		(uuid "8fea04e5-2646-5405-8064-24e1bd2eb00f")
 	)
 	(no_connect
 		(at 234.95 74.93)
-		(uuid "44861a0f-e008-5b92-8d25-e9eb110cb89e")
+		(uuid "75794f91-e826-5143-8246-adcbb955b227")
 	)
 	(no_connect
 		(at 234.95 80.01)
-		(uuid "c0cb88bb-9884-5b3e-b5b4-78b48b63908e")
+		(uuid "eb5d83cc-9f0d-59fb-a400-462d0c5c748f")
 	)
 	(no_connect
 		(at 204.47 59.69)
-		(uuid "baba4cef-fe7b-5a82-8200-84b28eb84905")
+		(uuid "77e4032a-cacd-59cc-9a67-7cd875663646")
 	)
 	(no_connect
 		(at 204.47 69.85)
-		(uuid "485af855-4962-5209-8ae0-6f31617508c6")
+		(uuid "b415df7d-0b69-5f2c-ae97-3e590c902b9d")
 	)
 	(no_connect
 		(at 204.47 72.39)
-		(uuid "d4cf91cf-595b-505a-a376-d76d782068ef")
+		(uuid "ae151395-ec79-5c91-afee-e6847d4c1477")
 	)
 	(no_connect
 		(at 204.47 74.93)
-		(uuid "482726e2-3bbd-5992-9d23-7bac71cf84a9")
+		(uuid "f7a4637b-bb45-54bf-b250-b81465a6ccdf")
 	)
 	(no_connect
 		(at 204.47 77.47)
-		(uuid "5f986d03-9aef-5ebb-8e5e-1e1648d08365")
+		(uuid "3206b38d-66fe-5fde-bc7b-4b34ef86f67c")
 	)
 	(no_connect
 		(at 204.47 80.01)
-		(uuid "4dfca3ac-233e-5113-9610-43c5bedcb0ea")
+		(uuid "de78be7f-e014-5efc-bc94-1a415276cbfa")
 	)
 	(no_connect
 		(at 204.47 82.55)
-		(uuid "0bfb914a-2842-56b0-aadf-a88a06826f17")
+		(uuid "fce1558b-a298-5412-a52f-f9b7bb3d6c1c")
+	)
+	(no_connect
+		(at 265.43 72.39)
+		(uuid "ab8daad0-2fb9-52f2-bb53-7a173c63e145")
 	)
 	(wire
 		(pts
@@ -3358,7 +3512,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "63014a90-9075-5fd0-99f5-69949003424f")
+		(uuid "5e27e666-792c-5d20-9e3e-6b09b633387b")
 	)
 	(wire
 		(pts
@@ -3369,7 +3523,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7bb05c9e-66b9-570b-a088-3d322810c0a7")
+		(uuid "9e419996-af47-5634-8100-d4c953221ce6")
 	)
 	(wire
 		(pts
@@ -3380,7 +3534,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "042e9876-cdf5-5917-8a21-2192d2d289f6")
+		(uuid "6f7e2965-2989-5844-9496-825a6c288ea6")
 	)
 	(wire
 		(pts
@@ -3391,7 +3545,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4d8199c1-ae2b-53aa-8800-1fa2546aefe1")
+		(uuid "06b44d17-f461-529b-b4f9-a751ca4cbfff")
 	)
 	(wire
 		(pts
@@ -3402,7 +3556,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fbe36dd6-aab4-5c68-9413-fa43d5d7901d")
+		(uuid "9037c859-a22c-5b7b-af82-ef2fbb4061ce")
 	)
 	(wire
 		(pts
@@ -3413,7 +3567,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f46d248b-4942-5bdb-9272-a77ebc7c93f9")
+		(uuid "06c8b91e-8f68-5a2c-b4f7-f69ac841ea93")
 	)
 	(wire
 		(pts
@@ -3424,7 +3578,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0d42f717-752f-5198-935a-4ee0ff348c52")
+		(uuid "462dace3-08e7-5b61-adf8-d1bd91253f49")
 	)
 	(wire
 		(pts
@@ -3435,7 +3589,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3141f621-e168-5f44-8158-1255985dfc76")
+		(uuid "03ea2bbc-ae4d-5086-b59a-332b0eff38ae")
 	)
 	(wire
 		(pts
@@ -3446,7 +3600,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3422e68e-00d3-5878-a155-3940a20a3793")
+		(uuid "a819859a-6213-5098-8761-340b15f14d4f")
 	)
 	(wire
 		(pts
@@ -3457,7 +3611,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "faf3368d-3863-5b3b-b592-e3c746c0c8b4")
+		(uuid "ab5a5990-8cf7-5f69-923f-7db8dc2ed929")
 	)
 	(wire
 		(pts
@@ -3468,7 +3622,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5f47d1fa-5954-5bd3-b9a4-3d6faf0d9931")
+		(uuid "211e9c2b-ab51-574e-bf87-eca0065059ab")
 	)
 	(wire
 		(pts
@@ -3479,7 +3633,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fb4cc74c-5051-5221-a736-0e616803e538")
+		(uuid "7bbe8814-f067-5f66-b52b-3b1c247094df")
 	)
 	(wire
 		(pts
@@ -3490,7 +3644,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dabe6a61-02a8-57fd-a9f1-52a868aa49ee")
+		(uuid "005dde61-c5fb-5474-b6d3-5aa8f29328d0")
 	)
 	(wire
 		(pts
@@ -3501,7 +3655,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4cdbdf9d-c9d5-535c-b8d4-66127848c08f")
+		(uuid "8749c372-75a4-58cb-9b9a-68d95ab528ff")
 	)
 	(wire
 		(pts
@@ -3512,7 +3666,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cb999ad5-7845-5914-a265-b553899b958c")
+		(uuid "aa690134-62d4-5050-a58d-2c09fdac3ec7")
 	)
 	(wire
 		(pts
@@ -3523,7 +3677,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cc1f42ef-2541-5059-8f3d-74fc713263b0")
+		(uuid "2ac7af53-3559-5c50-8cfe-9624c7c6bf0b")
 	)
 	(wire
 		(pts
@@ -3534,7 +3688,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d266408a-cacd-5ad8-be66-cc14f80ef705")
+		(uuid "df340611-d4ce-5283-adea-6ace4ad3009a")
 	)
 	(wire
 		(pts
@@ -3545,7 +3699,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3a8a5fe1-4336-5d49-961d-ea2ba1de2809")
+		(uuid "d161e776-696f-57f7-af2d-038e19f2746d")
 	)
 	(wire
 		(pts
@@ -3556,7 +3710,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "99c1e4bf-ed1c-524c-ab10-fcccb3adbd6c")
+		(uuid "c7e8163f-8249-51b6-a7f3-a73c5eac31a8")
 	)
 	(wire
 		(pts
@@ -3567,7 +3721,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d25e6316-b966-5d2d-96c0-43cd0a234b46")
+		(uuid "195d25b7-32b9-5779-a07b-4f025f9bfed1")
 	)
 	(wire
 		(pts
@@ -3578,7 +3732,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c686a5b0-c79f-5bcd-aea5-4998580c96ff")
+		(uuid "fc3ba5f4-342f-5e06-9bfc-99958dc2a67d")
 	)
 	(wire
 		(pts
@@ -3589,7 +3743,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "988bb075-74d4-557c-8627-32b43db3e0f4")
+		(uuid "4b8c95ab-be72-58e6-8aaf-b15c61e82724")
 	)
 	(wire
 		(pts
@@ -3600,7 +3754,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f4b61b8e-e918-5cff-9fb4-4bd75fcc372b")
+		(uuid "a1306f8f-f8b0-50c6-9913-41561f72b654")
 	)
 	(wire
 		(pts
@@ -3611,7 +3765,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "19f03f2a-1ead-5a12-a552-9ef93da3c71e")
+		(uuid "fc6836ff-a5ca-514e-aa87-1594f7abfc21")
 	)
 	(wire
 		(pts
@@ -3622,7 +3776,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "08f963c2-43b4-5645-b494-46d015c257f5")
+		(uuid "7a79fafd-5b15-5764-aca8-d0c4122817e3")
 	)
 	(wire
 		(pts
@@ -3633,7 +3787,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aec2dd23-c920-577e-9303-2becd5b1b9ff")
+		(uuid "d1cb8de5-d2ec-54ad-9057-c4b0f637f110")
 	)
 	(wire
 		(pts
@@ -3644,7 +3798,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "caddeb8c-bad4-5734-9ec4-bd497726ddf2")
+		(uuid "22e5806a-756e-5ba9-b3cf-2ae9bbc5e9da")
 	)
 	(wire
 		(pts
@@ -3655,7 +3809,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c09fb32c-6a9f-5f58-aad4-14ab0899e0d2")
+		(uuid "366b8ee1-d13b-5027-9e7b-9a33d861bdcd")
 	)
 	(wire
 		(pts
@@ -3666,7 +3820,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8cc03ff2-d6c5-5b26-9915-07d2838a0a84")
+		(uuid "a8a7afbf-95b3-5333-ad93-4760685d9af2")
 	)
 	(wire
 		(pts
@@ -3677,7 +3831,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e58b7af0-c3af-50d9-8190-3f7df58dccdf")
+		(uuid "4d1f5fe4-ffac-5bff-ad3a-2ef9f8048602")
 	)
 	(wire
 		(pts
@@ -3688,7 +3842,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bf89c305-884d-5680-8382-0e629049bda1")
+		(uuid "fb12aaa7-2fcf-5d98-a9d8-50049c40da65")
 	)
 	(wire
 		(pts
@@ -3699,7 +3853,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0f769b15-7580-534f-a867-2cbe694c2997")
+		(uuid "380574cf-1318-5e32-9632-7ceee13ad74e")
 	)
 	(wire
 		(pts
@@ -3710,84 +3864,95 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1fcf095a-ed70-5bcd-8d12-665ba5b47981")
+		(uuid "b97b0c52-d65d-50d1-ab76-4e0366638578")
 	)
 	(wire
 		(pts
-			(xy 270.51 69.85)
-			(xy 267.97 69.85)
+			(xy 265.43 67.31)
+			(xy 262.89 67.31)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9f15d4f7-73af-567f-a958-d2d4c9b71562")
+		(uuid "ed1aa44c-7f74-5bed-a07e-cbae294a01b0")
 	)
 	(wire
 		(pts
-			(xy 270.51 72.39)
-			(xy 267.97 72.39)
+			(xy 265.43 69.85)
+			(xy 262.89 69.85)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "940963fb-e043-50db-ba05-f3acb4abc0ec")
+		(uuid "f97008de-2985-5eac-a09c-f352e54fc746")
 	)
 	(wire
 		(pts
-			(xy 110.49 134.62)
-			(xy 107.95 134.62)
+			(xy 265.43 74.93)
+			(xy 262.89 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "05d541e3-fad4-5212-801b-e30aa5cf7b89")
+		(uuid "623ad9b4-7fea-5093-b134-99ab6a56125f")
 	)
 	(wire
 		(pts
-			(xy 110.49 137.16)
-			(xy 107.95 137.16)
+			(xy 265.43 77.47)
+			(xy 262.89 77.47)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4a401224-17d2-5a19-8a5a-fba50ec07be4")
+		(uuid "e3764ef5-8b46-5792-a807-f6938dac31b4")
 	)
 	(wire
 		(pts
-			(xy 153.67 134.62)
-			(xy 158.75 134.62)
+			(xy 121.92 133.35)
+			(xy 119.38 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "df0677a8-92df-537d-9c50-7d0bfdb1bc14")
+		(uuid "d66c5a74-4af4-5a6d-bc4e-a7dfcc36f98a")
 	)
 	(wire
 		(pts
-			(xy 158.75 134.62)
-			(xy 163.83 134.62)
+			(xy 121.92 135.89)
+			(xy 119.38 135.89)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "85ea505f-5f78-5534-b787-d6645104be99")
+		(uuid "ef534977-b9f3-5f15-a29b-524126bae483")
 	)
 	(wire
 		(pts
-			(xy 153.67 137.16)
-			(xy 156.21 137.16)
+			(xy 142.24 133.35)
+			(xy 144.78 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6b496a98-fbb4-570b-bcd5-59047616553e")
+		(uuid "3310da32-975a-52d8-9a28-2f8625f753e6")
+	)
+	(wire
+		(pts
+			(xy 142.24 135.89)
+			(xy 144.78 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ff89c54-7fc2-5a3b-89f1-912a67139285")
 	)
 	(wire
 		(pts
@@ -3798,7 +3963,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "60ba0202-3609-56dc-a066-4ba0e8a9400d")
+		(uuid "f7b81586-279a-5674-aa78-7adda211f1fe")
 	)
 	(wire
 		(pts
@@ -3809,7 +3974,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "db1a8690-a46b-5526-8ae8-b307229c7862")
+		(uuid "2c47fe5c-77c4-5fff-8939-7c46fb000cbb")
 	)
 	(wire
 		(pts
@@ -3820,7 +3985,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4997db7f-b901-571e-aa84-63ab3b4ff45b")
+		(uuid "8ab89b5b-6668-5178-a5f2-ad7795b50e92")
 	)
 	(wire
 		(pts
@@ -3831,7 +3996,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5b8e5cd8-daf2-5a79-bb56-5c1ff5888fc5")
+		(uuid "ca2890b1-5b21-5051-8e78-6d3ac66c2718")
 	)
 	(wire
 		(pts
@@ -3842,7 +4007,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d7bed1cc-0dae-5592-a55a-7a8c8462d6a0")
+		(uuid "3ae14094-4a93-590f-ad9b-8a56f56ed53a")
 	)
 	(wire
 		(pts
@@ -3853,7 +4018,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ace8c0d6-a541-5c91-9b82-b0d30fa092dc")
+		(uuid "6c85fb35-04b0-5b36-b958-ae20fb08f477")
 	)
 	(label "SERVO_PWM"
 		(at 93.98 43.18 180)
@@ -3863,7 +4028,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "16ee5b28-6605-5cd8-80aa-ac27a95badb4")
+		(uuid "6b1ceb85-64e6-5745-9f4e-d14e38ef2fa6")
 	)
 	(label "I2C_SDA"
 		(at 63.5 86.36 0)
@@ -3873,7 +4038,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "add4457b-7eb8-5325-9766-bbf8b1164977")
+		(uuid "34bfac8b-f56e-5df1-afa8-266168512166")
 	)
 	(label "I2C_SCL"
 		(at 63.5 88.9 0)
@@ -3883,7 +4048,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4c269302-3cb8-5e02-9435-44172d93e7b2")
+		(uuid "1e396d41-620a-5fed-a85e-ca207fef7e36")
 	)
 	(label "LED_PWM"
 		(at 121.92 80.01 180)
@@ -3893,7 +4058,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c838f574-c53c-5fcf-b95c-99eac7b5265c")
+		(uuid "4aa1554e-08ef-5d4d-b145-0f4af26dc5ec")
 	)
 	(label "SND_TRIG2"
 		(at 121.92 82.55 180)
@@ -3903,7 +4068,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "936755b6-8005-50da-a7d3-e9b27a789467")
+		(uuid "959a5357-619a-5737-8dcf-75814c1eb4ea")
 	)
 	(label "SND_TRIG1"
 		(at 121.92 85.09 180)
@@ -3913,7 +4078,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "5aeba7f4-cae9-579a-b516-c79c1e7d3d1d")
+		(uuid "237c3b8f-7e74-59ea-bd1a-f8c0329ec1af")
 	)
 	(label "SND_TRIG0"
 		(at 121.92 87.63 180)
@@ -3923,7 +4088,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "82710729-0cf4-5c44-a005-c43fb7762e33")
+		(uuid "279190a6-7fbe-5d67-8af1-40ce86665c2c")
 	)
 	(label "SERVO_PWM"
 		(at 121.92 90.17 180)
@@ -3933,7 +4098,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ea25823b-3223-53a9-98a5-de3b48a4897b")
+		(uuid "760d3606-d300-5f87-b2a5-835dd0f9f8e0")
 	)
 	(label "I2C_SCL"
 		(at 157.48 69.85 0)
@@ -3943,7 +4108,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8b3060ab-5acf-56fa-bcbf-5cb886c2c912")
+		(uuid "b172f14c-0961-5be0-8475-f808520b22e7")
 	)
 	(label "I2C_SDA"
 		(at 157.48 77.47 0)
@@ -3953,9 +4118,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "25be14ef-4241-5114-97be-8abe02aa4cc1")
+		(uuid "104987d3-46a6-51de-88b9-d76f8cee299c")
 	)
-	(label "SPK_L"
+	(label "AUDIO_L"
 		(at 237.49 82.55 0)
 		(effects
 			(font
@@ -3963,7 +4128,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1336eb9c-d7fd-5c5e-b415-3af72aa6473b")
+		(uuid "8d8fd6cd-75e2-5c9f-96ac-f84ceec62bc8")
 	)
 	(label "SND_TRIG0"
 		(at 201.93 62.23 180)
@@ -3973,7 +4138,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4d366979-7aae-5a22-971c-3c9981e445d3")
+		(uuid "255612fe-fa17-5e11-8f39-73ed5659c060")
 	)
 	(label "SND_TRIG1"
 		(at 201.93 64.77 180)
@@ -3983,7 +4148,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "14ff9488-7412-50bb-93db-4a0b47261a24")
+		(uuid "d794e824-3b5f-54eb-8524-e661617c92a2")
 	)
 	(label "SND_TRIG2"
 		(at 201.93 67.31 180)
@@ -3993,17 +4158,17 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ae1dd4cc-8a45-5350-b158-14fa8fc473dc")
+		(uuid "8b6c6acd-6082-51fa-8dad-db84c24b8ae8")
 	)
-	(label "SPK_L"
-		(at 267.97 69.85 180)
+	(label "AUDIO_L"
+		(at 262.89 67.31 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "eec5d115-ddc6-543d-87ac-a6245e54739d")
+		(uuid "d2f66f34-8733-52f7-b3a2-c219752df4f8")
 	)
 	(label "LED_PWM"
 		(at 184.15 139.7 180)
@@ -4013,7 +4178,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "238a5102-ca4c-5497-8ff0-f8ebd05af094")
+		(uuid "36b22863-5e4e-5a52-b127-f8344d8a2af9")
 	)
 	(label "LED_N"
 		(at 207.01 132.08 90)
@@ -4023,7 +4188,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "368cd71e-9961-58f0-9848-38e78c02ec1c")
+		(uuid "94b4dfb4-f6f3-54f5-a488-b64286281656")
 	)
 	(label "LED_N"
 		(at 236.22 137.16 180)
@@ -4033,7 +4198,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "95d34d16-bc18-51a6-8d08-ef4c27231f03")
+		(uuid "00a0825a-1ec5-59ce-87e1-8925d80b63ac")
 	)
 	(text "5V POWER INPUT"
 		(exclude_from_sim no)
@@ -4044,7 +4209,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "121caa34-8c6c-5684-b6ac-f680b8bdeb67")
+		(uuid "0abc5c04-d921-5cf5-b3dc-4f98bbef8df5")
 	)
 	(text "Place C1 right beside J2"
 		(exclude_from_sim no)
@@ -4055,7 +4220,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b48b6654-1e57-5869-b493-4932d324939d")
+		(uuid "518bda86-fe64-563c-8ed5-f64cb8797969")
 	)
 	(text "SERVO"
 		(exclude_from_sim no)
@@ -4066,7 +4231,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "09b58984-3417-5d94-8d13-a527503034a1")
+		(uuid "b86efec4-7046-5bb9-ac4e-5d67f73d2670")
 	)
 	(text "ACCELEROMETER (I2C)"
 		(exclude_from_sim no)
@@ -4077,7 +4242,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "24ca557a-5d89-5753-b88f-489ee9417f4f")
+		(uuid "6bfb39f5-75a0-5236-843e-982e57115b9b")
 	)
 	(text "ESP32"
 		(exclude_from_sim no)
@@ -4088,7 +4253,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ea573959-1be4-5698-aa29-0bf6c3a79018")
+		(uuid "a56e157c-6a9e-5fb5-8376-c6d5851b4bd1")
 	)
 	(text "SOUND BOARD"
 		(exclude_from_sim no)
@@ -4099,20 +4264,20 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "be8c22f6-52d0-5956-b1e1-05fdd6257397")
+		(uuid "89798681-65c2-5c52-aabc-3aa93ef47e19")
 	)
-	(text "SPEAKER"
+	(text "AMP AND SPEAKER"
 		(exclude_from_sim no)
-		(at 269.24 60.96 0)
+		(at 262.89 60.96 0)
 		(effects
 			(font
 				(size 1.778 1.778)
 			)
 			(justify left bottom)
 		)
-		(uuid "84742653-151d-58b4-ab9a-aa1d1a09ac59")
+		(uuid "cae2af13-72ce-5a1c-b260-1100f682278c")
 	)
-	(text "BOOST MODULE (off-board, set to 12 V)"
+	(text "BOOST MODULE (on board, set to 12 V)"
 		(exclude_from_sim no)
 		(at 110.49 123.19 0)
 		(effects
@@ -4121,7 +4286,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "12e34200-c4e2-55a8-818d-6bcc60ea6cb8")
+		(uuid "c73410b4-67c3-5a20-82c2-37308c579fc0")
 	)
 	(text "LED DRIVER"
 		(exclude_from_sim no)
@@ -4132,7 +4297,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f3853a58-5a3e-5fe9-99e8-c34cba452541")
+		(uuid "b2433ceb-a7a9-5828-bdb4-c087e5f70624")
 	)
 	(text "LED STRIP"
 		(exclude_from_sim no)
@@ -4143,9 +4308,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1d3cf7f6-da1e-5482-81b0-4169725e091d")
+		(uuid "2d368296-4ac2-57b1-8128-3b95a2ae844f")
 	)
-	(text "NOTES\n1. Set the boost trimmer to 12 V BEFORE connecting the LED strip.\n2. All power enters at J1. The ESP32 micro-USB is for programming only.\n3. Route +5V and GND wide: servo stall ~2.5 A, LEDs up to ~2.3 A at full brightness.\n4. Q1 tab is connected to the collector (LED_N): keep it clear of other metal.\n5. Keep LED PWM around 50% until the boost module is tested for heat and sag.\n6. SND_TRIG pins: drive LOW to trigger, otherwise float (open-drain). Do not drive high.\n7. U3 line out has no amplifier: speaker will be quiet; keep volume low to avoid distortion.\n8. U1 pin rows assumed 25.4 mm apart (listing says 25.64 mm): measure before ordering a PCB.\n9. U1 talks to the sensor nodes over ESP-NOW: keep copper and metal away from its antenna end."
+	(text "NOTES\n1. Set the boost trimmer to 12 V BEFORE connecting the LED strip.\n2. All power enters at J1. The ESP32 micro-USB is for programming only.\n3. Route +5V and GND wide: servo stall ~2.5 A, LEDs up to ~2.3 A at full brightness.\n4. Q1 tab is connected to the collector (LED_N): keep it clear of other metal.\n5. Keep LED PWM around 50% until the boost module is tested for heat and sag.\n6. SND_TRIG pins: drive LOW to trigger, otherwise float (open-drain). Do not drive high.\n7. Wire the speaker straight to the U4 screw terminal (+ and -), neither side to GND. Set level with its Vol trimmer.\n8. U1 pin rows assumed 25.4 mm apart (listing says 25.64 mm): measure before ordering a PCB.\n9. U1 talks to the sensor nodes over ESP-NOW: keep copper and metal away from its antenna end.\n10. U5 hole spacing (30.48 x 7.62 mm) is estimated: print the PCB 1:1 and check your module before ordering. Keep its trimmer reachable."
 		(exclude_from_sim no)
 		(at 16.51 156.21 0)
 		(effects
@@ -4154,7 +4319,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d485c380-8a52-58b1-982d-790de11b625c")
+		(uuid "7715a2ac-4926-5020-8ab0-9e80dd3ae879")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -4210,10 +4375,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ec65cc3b-7598-5d11-bcc4-f3636c0879a5")
+			(uuid "fd16abd5-1b62-58f2-ba7b-7d06e8cf6702")
 		)
 		(pin "2"
-			(uuid "b72f95ef-10e8-5004-981f-5e4bbeed88d3")
+			(uuid "9b8cd9c4-0725-59b8-a270-b855d59ae8e9")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -4278,7 +4443,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b83de82d-c427-5291-9cb7-c0ecd725f1b0")
+			(uuid "fb3e19ce-63fb-5e0c-bab5-b1905fb048a4")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -4343,7 +4508,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ba41463b-6b11-5438-a345-6b4dc658acaf")
+			(uuid "72c032a9-5c85-5127-88d8-941c2e115a94")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -4408,7 +4573,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "941d93a1-91ee-583d-8bbc-7773e1b8377d")
+			(uuid "e3aa8b19-a74e-5b4b-9b55-e7545e46a980")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -4473,7 +4638,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "4a631600-d00e-5b28-928a-12d5c8b46e33")
+			(uuid "72e59893-93f5-57da-815a-7deb898f2590")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -4539,10 +4704,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "30a82339-53be-5874-9e88-53b0b75999af")
+			(uuid "380a1140-ceae-5e0c-828a-56e4d9bafc9e")
 		)
 		(pin "2"
-			(uuid "b96e41aa-3bc9-5280-a41c-2a7cd37f5dbe")
+			(uuid "7917842d-43e8-5196-b98e-fb130569b5e6")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -4607,7 +4772,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "969f02a5-32f0-5faa-af72-8a07fd09a78a")
+			(uuid "84ddd984-63c8-504b-9133-3757ec066c37")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -4672,7 +4837,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "57693d88-72c0-5cc0-8d66-1345eb392e70")
+			(uuid "b171daca-2b0e-5ac9-8d4a-c2290e82815f")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -4736,13 +4901,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "6bf7fa9c-3b8d-54d6-b24f-851e912d1271")
+			(uuid "ee6436bd-2613-5733-83d5-1a2b98847da1")
 		)
 		(pin "2"
-			(uuid "af8b5f90-5587-526a-bb1c-749d383e5f72")
+			(uuid "f1400950-5647-585d-8a04-b0c9cb3b3b53")
 		)
 		(pin "3"
-			(uuid "bf7d0d47-357e-5045-be3d-271c4b6c2475")
+			(uuid "fbaaaaf1-fbda-5260-b77b-f862e828b2a8")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -4807,7 +4972,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "82a76cdd-b05b-5a5b-82f3-313069140a2b")
+			(uuid "b7988f75-9441-517f-9f2d-1d212af7c52b")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -4872,7 +5037,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d1e366c7-9021-5d50-8db0-aa49dcb35f9e")
+			(uuid "c1a06397-0346-561c-8992-47457f551571")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -4938,28 +5103,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "e72f67fc-04fe-514a-9ce1-a34a016c740d")
+			(uuid "87a8eedd-1d51-5baf-bcd2-c90ddd622699")
 		)
 		(pin "2"
-			(uuid "4508b7b4-6cb1-5e67-bb6d-97e5b9affec4")
+			(uuid "3b485312-ae8c-51e3-8aa6-1c520fe6a4d1")
 		)
 		(pin "3"
-			(uuid "0756eed7-c9cf-5f06-8be8-e340ec14783c")
+			(uuid "e540bf8e-6aab-5736-810d-0567a495335e")
 		)
 		(pin "4"
-			(uuid "6aa1cecd-3b4c-5824-9242-4cb99488a790")
+			(uuid "0f0cc9a7-1500-56d3-b42a-b88a0725d323")
 		)
 		(pin "5"
-			(uuid "82aea67d-6fb5-5248-a793-3118add7e7a2")
+			(uuid "e4d1716a-d0c3-54e2-9b35-ef4eb1f49b8e")
 		)
 		(pin "6"
-			(uuid "9607963b-0e91-5e70-80ca-e2a5cb37afc8")
+			(uuid "6fc5dd02-b51c-5f4b-a76a-7efcacd235d9")
 		)
 		(pin "7"
-			(uuid "82bbfa1d-cb23-56bc-90c7-87d331e623df")
+			(uuid "8b26f7bb-413e-53d3-9d7c-5f24dd54d96d")
 		)
 		(pin "8"
-			(uuid "933d8292-c52d-56c7-b6fe-57f263539005")
+			(uuid "4bb71fc2-f147-526c-b5e0-63fb6f4e60d6")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5024,7 +5189,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "db9c994b-e50c-5b3b-996d-2f20fe085d02")
+			(uuid "3f844404-8242-56c3-92d3-e3ab362bfd54")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5089,7 +5254,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7ffe8dac-7f24-5751-a1b0-045d14d5b0db")
+			(uuid "adb124e9-b67f-5074-9e3b-531c05cebd57")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5155,94 +5320,94 @@
 			)
 		)
 		(pin "1"
-			(uuid "60b32d51-80c9-5c35-b56a-60476688304e")
+			(uuid "3d445599-a384-5e1e-8b22-be833ac97282")
 		)
 		(pin "2"
-			(uuid "7f8286a9-e2f3-518d-bbbe-844df32524c6")
+			(uuid "fbb16da6-13b8-577b-b685-db202ce92868")
 		)
 		(pin "3"
-			(uuid "0fcfdcdd-439f-57f5-93c9-be5e4ac787f1")
+			(uuid "4454b145-26ee-54f2-8297-31b83e5be118")
 		)
 		(pin "4"
-			(uuid "e3818617-8ffb-5c80-ab97-8a45ea3626f0")
+			(uuid "94ef8563-5748-547b-8bc9-15f4e6dffc7d")
 		)
 		(pin "5"
-			(uuid "4dbf6498-aabc-5350-8ef8-f949a3a84f6a")
+			(uuid "51e19508-e304-5dc1-8059-d9d1a9a253ac")
 		)
 		(pin "6"
-			(uuid "7ee1b3d4-196a-51fd-a81c-c6f142a05893")
+			(uuid "707ac889-ab02-5e49-86f6-fcc68fe440f4")
 		)
 		(pin "7"
-			(uuid "1ccd869d-9742-5b6a-b85a-8d3eeb7a2788")
+			(uuid "d858dd8b-354b-5fc9-8eff-167fc74f886a")
 		)
 		(pin "8"
-			(uuid "5d4adf14-5b3f-59e6-9c5d-d0969c15d41d")
+			(uuid "1d3fde78-e593-5361-96b8-e3dc6617a0ba")
 		)
 		(pin "9"
-			(uuid "cf57a82c-1ca0-57fc-ac6e-07588188921c")
+			(uuid "ee39bf25-a5fa-56a8-afe7-6a5ec5d8756d")
 		)
 		(pin "10"
-			(uuid "17fa5931-c640-5744-b306-1b0912c2dfdc")
+			(uuid "e0ab00e5-8a80-590a-8012-3b05b5050c94")
 		)
 		(pin "11"
-			(uuid "6f9b2e25-f92a-5da8-9037-064bd7330aa6")
+			(uuid "1ef40756-3bf9-5b2e-8565-417ffe05f4cb")
 		)
 		(pin "12"
-			(uuid "e419c851-0423-5b46-a416-b2ad76443b53")
+			(uuid "f739a631-f652-518b-a13d-6e53994e92df")
 		)
 		(pin "13"
-			(uuid "4547284d-a4c7-52a4-a0f1-523a2a6950dd")
+			(uuid "36d2b35c-18f9-54c9-939f-59fee2b880f3")
 		)
 		(pin "14"
-			(uuid "c86b3c7a-120c-567e-a5ad-dc5fd70db657")
+			(uuid "a9a1c6ed-24da-5b6b-8513-abcd6143d372")
 		)
 		(pin "15"
-			(uuid "b491fcf4-ab48-5f18-89ea-c3d54ae0582f")
+			(uuid "b66f3f3f-60e2-5058-9dfd-d29e86ab1775")
 		)
 		(pin "16"
-			(uuid "ddaf32e7-cb1a-51e9-b090-46ce027d5ddd")
+			(uuid "a9696749-2324-59d0-9a4c-df6a1e91bb0b")
 		)
 		(pin "17"
-			(uuid "40aebb81-4a1b-513c-bc45-3a5769006e25")
+			(uuid "8293fcf9-fb97-5f3c-85a4-a76a2eb120b3")
 		)
 		(pin "18"
-			(uuid "b75cddc7-9285-5b0a-ba5e-0897b555674c")
+			(uuid "0fd418cd-3530-5a18-aa85-014924c6ed70")
 		)
 		(pin "19"
-			(uuid "da7b5aee-59ca-5fc6-9bf8-d1cd5a14f058")
+			(uuid "7be83208-5591-5abb-b9bc-75e4b0c91b52")
 		)
 		(pin "20"
-			(uuid "e6526ab1-fa9a-5299-8b2b-cba0597ff0d2")
+			(uuid "476198a0-0b82-5da5-ba9a-8ee551082075")
 		)
 		(pin "21"
-			(uuid "ae6f6ccc-84da-529a-ac79-596ed445f4fd")
+			(uuid "b1046a24-a31d-5c2c-95fb-34a0b3f58768")
 		)
 		(pin "22"
-			(uuid "d412bddc-1f38-5f10-be05-e8eced15f054")
+			(uuid "25120c76-fed5-593b-b19f-31683aa2afd6")
 		)
 		(pin "23"
-			(uuid "5b0f1b94-eb60-5d74-9670-b99bfe5e04c1")
+			(uuid "38d48f51-a03b-51ea-80ac-668f8cfaf5e8")
 		)
 		(pin "24"
-			(uuid "db2a805e-f89c-5d16-b173-ebb625937546")
+			(uuid "39b29fdf-e1f9-512d-8503-949bb93db6cf")
 		)
 		(pin "25"
-			(uuid "585a58a9-94d4-566c-8878-4d2f72dada64")
+			(uuid "93d67552-f100-5f6b-ab9f-5d9fa63f56e2")
 		)
 		(pin "26"
-			(uuid "49a52173-a231-5ca4-b253-af97d728a5fb")
+			(uuid "8a7cbca7-e324-5b9f-ab1b-e17c22e76d07")
 		)
 		(pin "27"
-			(uuid "1024e3c6-24d8-5aed-aeb1-46e8ac9c18eb")
+			(uuid "26df27f4-b6cd-5349-85d6-35b3af9ed6b6")
 		)
 		(pin "28"
-			(uuid "69a21293-f0d9-528a-a828-28339e9e31a7")
+			(uuid "dcf8cc7f-353b-527e-8b5b-4fa8869c7f47")
 		)
 		(pin "29"
-			(uuid "a37841d3-f90c-5fc7-9174-565ad5686d83")
+			(uuid "926d19c9-978a-51dc-b747-155c179514e2")
 		)
 		(pin "30"
-			(uuid "2db28e23-03fa-5805-9e4d-ec6c34d1ca73")
+			(uuid "ac9e6a84-6399-57cd-ae47-0cb3573a6bad")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5307,7 +5472,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "2d15a7a8-70be-54f5-936a-fa2fe8ed9a7e")
+			(uuid "670fb7ca-2764-5f0e-90b5-5a6bb582c808")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5372,7 +5537,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5ed87ff6-f319-5e64-8b91-15c9a9882976")
+			(uuid "9fdc584a-eb27-5609-832d-7c1d0d5ba2e6")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5437,7 +5602,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "476d1f70-3919-50dd-aefe-98a6345b372f")
+			(uuid "75319c98-4e5b-536f-b411-811d9c6cd0e7")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5502,7 +5667,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e814aaa9-4652-5d0d-b788-ac1ea86a6cbd")
+			(uuid "403d2b63-ce3d-507b-9395-c28891f5a321")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5568,70 +5733,70 @@
 			)
 		)
 		(pin "12"
-			(uuid "e4d80e1a-cd69-56cc-ad8d-215e649fc3ae")
+			(uuid "a8f357b2-fab2-5a8b-b960-1af48302505b")
 		)
 		(pin "13"
-			(uuid "e43351a0-ce11-55f5-a16d-70c7874c9f9b")
+			(uuid "71c08a57-e7ff-5418-90f5-f2b6d7dfb44d")
 		)
 		(pin "14"
-			(uuid "e71db024-d5be-5ecb-9472-ef30f48559ea")
+			(uuid "be6cf075-300f-550a-bf53-fa9ea9bf509f")
 		)
 		(pin "15"
-			(uuid "2dc6a2d7-86d3-54ec-b1c4-8467060a7533")
+			(uuid "d0bad2b7-b244-5024-ae01-cef14715e320")
 		)
 		(pin "16"
-			(uuid "581a8dd2-9054-5c0b-ad68-3f2d4fdc358f")
+			(uuid "208bb0a3-6334-5760-9d5c-5fdeae3d473b")
 		)
 		(pin "17"
-			(uuid "a14d55ab-4dc8-5afc-92b3-831b23da3ff8")
+			(uuid "ca08d2a8-b81c-5fc0-9687-e2e6226e4877")
 		)
 		(pin "18"
-			(uuid "cb799653-3835-58ac-b948-a65215c4ed4c")
+			(uuid "a36a1d72-39ef-5a21-8da0-6c0093bee82f")
 		)
 		(pin "19"
-			(uuid "3538780e-2fe2-5267-a3fe-c78ff93d98af")
+			(uuid "cdb97f7e-c0f3-5758-95bb-7df6b9cb7726")
 		)
 		(pin "20"
-			(uuid "3a68c295-9798-5b2a-8ea2-2ea82de2490a")
+			(uuid "88de3aad-ed7f-5b16-9486-ab13684e1f2d")
 		)
 		(pin "21"
-			(uuid "abb40c94-3bb8-59d4-b73b-b7b36960481a")
+			(uuid "c05543e3-3491-5ecf-86c0-b18b269d2737")
 		)
 		(pin "22"
-			(uuid "ed41a0f9-8e6c-58b0-8d51-f88b78251211")
+			(uuid "717746ce-1ece-5487-85a0-47dcd096b2b0")
 		)
 		(pin "1"
-			(uuid "2d2e2146-ce6b-55a1-bfc8-0063134da0ce")
+			(uuid "65c5eb18-77ba-52c7-be36-65a279ef918c")
 		)
 		(pin "2"
-			(uuid "8d31cfb9-474d-5909-b15b-0cc20505c7ce")
+			(uuid "664bc7fe-c585-5b48-8e82-0b67059bebf1")
 		)
 		(pin "3"
-			(uuid "e1bfab1c-1639-52bb-a9cf-8bf49a8e500c")
+			(uuid "ed225b85-cf71-5fe5-b674-cbcaa0961704")
 		)
 		(pin "4"
-			(uuid "0e907283-b654-577c-81b8-d0075eaa1b93")
+			(uuid "d89d6b21-c154-55ce-b552-a7dd9d80335e")
 		)
 		(pin "5"
-			(uuid "a1777e03-ca31-554d-b6d7-7f4e514a73ed")
+			(uuid "fe43a2dc-245b-5c61-8708-15a5a28ab93b")
 		)
 		(pin "6"
-			(uuid "48b44a6a-773a-5bd1-91e8-3c272950d429")
+			(uuid "eefb1038-b5d7-5712-b9e2-1b58ff533ffa")
 		)
 		(pin "7"
-			(uuid "d75fab42-5fca-52f4-8b65-a39e6b4fb8ad")
+			(uuid "d9d694e0-1619-5a32-a2e0-971f9e472f6d")
 		)
 		(pin "8"
-			(uuid "aa6f339e-ca06-54b6-984d-f652eed6d441")
+			(uuid "13834710-24d5-59eb-880a-f7a140aab4c0")
 		)
 		(pin "9"
-			(uuid "ff04d379-3d8c-5c15-8241-68de2a4b94ca")
+			(uuid "49e6ada8-8095-5684-ba19-2e36f79ca5a0")
 		)
 		(pin "10"
-			(uuid "7659a1bc-2a6e-5c87-8ce5-028981323e08")
+			(uuid "d53e10a0-b4d5-5df6-a127-943b1a699585")
 		)
 		(pin "11"
-			(uuid "b902f45b-ff4d-5fe3-a966-336d2084562c")
+			(uuid "6f30254d-910d-5312-94c2-60513727cd77")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5696,7 +5861,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "45770731-687e-5fba-9918-a72d90c5059b")
+			(uuid "6b963bb5-905a-513d-be17-7409854b8ffc")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5761,7 +5926,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e3fac25a-afe9-5d7c-8114-7c92cba4ba06")
+			(uuid "3c871168-ee7f-5fcf-ad9e-dad783d6ba8a")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5826,7 +5991,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a88cac05-7b16-561d-ae3e-e35d0d6d298d")
+			(uuid "087b5a09-328d-510b-9cdb-cc91d1d72367")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5891,7 +6056,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "dc7059cc-b7df-5bca-ab53-a2dd547d8c04")
+			(uuid "a0c06078-355a-57ab-b753-dc439ee9bb7a")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5956,7 +6121,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c6736030-d913-5d41-bb5a-36d7102f8a44")
+			(uuid "f1f251da-c58a-5c0f-a4b8-ebe29097869a")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -5968,32 +6133,34 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 275.59 69.85 0)
+		(lib_id "postmortem-life-main:PAM8302_Amp")
+		(at 275.59 72.39 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "80aefacc-916e-5edc-be46-cabb2f6a8bcf")
-		(property "Reference" "J3"
-			(at 275.59 66.04 0)
+		(uuid "7d769b27-7647-5e34-b15a-1727dd5e401b")
+		(property "Reference" "U4"
+			(at 267.97 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "Speaker 8R"
-			(at 275.59 76.2 0)
+		(property "Value" "PAM8302 amp"
+			(at 267.97 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 275.59 69.85 0)
+		(property "Footprint" "postmortem-life-main:PAM8302_Socket"
+			(at 275.59 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6002,7 +6169,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 275.59 69.85 0)
+			(at 275.59 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6011,7 +6178,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 275.59 69.85 0)
+			(at 275.59 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6019,16 +6186,25 @@
 				(hide yes)
 			)
 		)
-		(pin "1"
-			(uuid "6cc9cc28-2cf0-5a4f-bc1c-74d3d4a011ad")
+		(pin "5"
+			(uuid "4178d423-d74b-5773-9124-4941aa157e70")
+		)
+		(pin "4"
+			(uuid "8aa64465-fdac-5efc-a95a-13fdec96056a")
+		)
+		(pin "3"
+			(uuid "1c7ee671-7862-54d4-ae23-232f97c31034")
 		)
 		(pin "2"
-			(uuid "0d4bf050-03f8-56ab-b2eb-a4031562eeba")
+			(uuid "21f7718f-0935-5a56-8da6-9d99e1af7037")
+		)
+		(pin "1"
+			(uuid "143f677f-45c9-5f74-aa5a-6ebd4a6ee989")
 		)
 		(instances
 			(project "postmortem-life-main"
 				(path "/4109797e-3952-5b24-a89c-8792d253c75e"
-					(reference "J3")
+					(reference "U4")
 					(unit 1)
 				)
 			)
@@ -6036,7 +6212,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 267.97 72.39 270)
+		(at 262.89 69.85 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6044,7 +6220,7 @@
 		(dnp no)
 		(uuid "bd2bc9ae-d77b-5811-ae5b-f69801ebffa0")
 		(property "Reference" "#PWR20"
-			(at 267.97 67.31 90)
+			(at 262.89 64.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6053,7 +6229,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 261.62 72.39 90)
+			(at 256.54 69.85 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6061,7 +6237,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 267.97 72.39 0)
+			(at 262.89 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6070,7 +6246,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 267.97 72.39 0)
+			(at 262.89 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6079,7 +6255,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 267.97 72.39 0)
+			(at 262.89 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6088,7 +6264,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "07964805-eae1-56d5-9698-0cc937acdf67")
+			(uuid "d0cd47a7-6997-5141-8471-7d563691bb91")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -6100,75 +6276,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 115.57 134.62 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c3672971-733d-5123-853f-1e32b4b0d07c")
-		(property "Reference" "J4"
-			(at 115.57 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "To boost VIN"
-			(at 115.57 140.97 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 115.57 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 115.57 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "23f77416-c39e-5f94-a2ab-795aafa49201")
-		)
-		(pin "2"
-			(uuid "7bd04cf4-f83d-5625-b940-7cfdd6323f13")
-		)
-		(instances
-			(project "postmortem-life-main"
-				(path "/4109797e-3952-5b24-a89c-8792d253c75e"
-					(reference "J4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
-		(at 107.95 134.62 90)
+		(at 262.89 74.93 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6176,7 +6285,7 @@
 		(dnp no)
 		(uuid "f2efbe85-27bd-51e3-8479-429efd3bd22d")
 		(property "Reference" "#PWR21"
-			(at 107.95 129.54 90)
+			(at 262.89 69.85 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6185,7 +6294,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 101.6 134.62 90)
+			(at 256.54 74.93 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6193,7 +6302,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 107.95 134.62 0)
+			(at 262.89 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6202,7 +6311,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 107.95 134.62 0)
+			(at 262.89 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6211,7 +6320,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 107.95 134.62 0)
+			(at 262.89 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6220,7 +6329,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "4b47075e-e903-5968-aae3-21f3fbf88e8d")
+			(uuid "22190cc2-61d6-5c1f-b4aa-0940b9458067")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -6233,7 +6342,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 107.95 137.16 270)
+		(at 262.89 77.47 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6241,7 +6350,7 @@
 		(dnp no)
 		(uuid "da82a45c-5979-506b-8894-6a415f2f9b48")
 		(property "Reference" "#PWR22"
-			(at 107.95 132.08 90)
+			(at 262.89 72.39 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6250,7 +6359,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 101.6 137.16 90)
+			(at 256.54 77.47 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6258,7 +6367,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 107.95 137.16 0)
+			(at 262.89 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6267,7 +6376,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 107.95 137.16 0)
+			(at 262.89 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6276,7 +6385,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 107.95 137.16 0)
+			(at 262.89 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6285,7 +6394,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "4ca4b7ff-1c40-5259-acb2-dddb10bec1a8")
+			(uuid "f8b4a6f2-75e2-53de-a37b-a4fcdd434acc")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -6297,33 +6406,34 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 148.59 134.62 0)
-		(mirror y)
+		(lib_id "postmortem-life-main:MT3608_Boost_Module")
+		(at 132.08 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6347f399-2157-5b0c-afb9-6461c9f896f9")
-		(property "Reference" "J5"
-			(at 148.59 128.27 0)
+		(uuid "f0a97bc5-5272-5b8b-9ed2-d64e90859ba6")
+		(property "Reference" "U5"
+			(at 124.46 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "From boost VOUT"
-			(at 148.59 140.97 0)
+		(property "Value" "MT3608 boost module"
+			(at 124.46 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 148.59 134.62 0)
+		(property "Footprint" "postmortem-life-main:MT3608_Boost_Module"
+			(at 132.08 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6332,7 +6442,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 148.59 134.62 0)
+			(at 132.08 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6341,7 +6451,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 148.59 134.62 0)
+			(at 132.08 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6350,31 +6460,37 @@
 			)
 		)
 		(pin "1"
-			(uuid "cc82a9aa-a137-553c-8850-4293e8a65378")
+			(uuid "e15027de-1707-5395-adab-5d1c00f28572")
 		)
 		(pin "2"
-			(uuid "6f7b0352-b794-5480-b1b8-b2c59b4ef934")
+			(uuid "c0952616-ffdb-557a-ad92-45f5da575611")
+		)
+		(pin "3"
+			(uuid "4ec1f58a-4dd0-5921-b5a9-ce368d1b419a")
+		)
+		(pin "4"
+			(uuid "7fd6ffa5-c0f0-5434-8c97-ba70d3d589d0")
 		)
 		(instances
 			(project "postmortem-life-main"
 				(path "/4109797e-3952-5b24-a89c-8792d253c75e"
-					(reference "J5")
+					(reference "U5")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 158.75 134.62 0)
+		(lib_id "power:+5V")
+		(at 119.38 133.35 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "594cc9ab-0941-5ffe-8360-ee41ce71a550")
-		(property "Reference" "#FLG23"
-			(at 158.75 129.54 0)
+		(uuid "ecbf5080-9109-5660-9cea-9af592233f11")
+		(property "Reference" "#PWR23"
+			(at 119.38 128.27 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6382,8 +6498,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "PWR_FLAG"
-			(at 158.75 129.54 0)
+		(property "Value" "+5V"
+			(at 113.03 133.35 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6391,7 +6507,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 158.75 134.62 0)
+			(at 119.38 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6400,7 +6516,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 158.75 134.62 0)
+			(at 119.38 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6409,7 +6525,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 158.75 134.62 0)
+			(at 119.38 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6418,20 +6534,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "d32fa4e6-66fb-5923-bd49-5041d0d751da")
+			(uuid "8382cd95-37ae-5d26-8255-50c829c62e3c")
 		)
 		(instances
 			(project "postmortem-life-main"
 				(path "/4109797e-3952-5b24-a89c-8792d253c75e"
-					(reference "#FLG23")
+					(reference "#PWR23")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+12V")
-		(at 163.83 134.62 270)
+		(lib_id "power:GND")
+		(at 119.38 135.89 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6439,7 +6555,7 @@
 		(dnp no)
 		(uuid "b00904d0-6f46-5057-84aa-c94410b7f9a9")
 		(property "Reference" "#PWR24"
-			(at 163.83 129.54 90)
+			(at 119.38 130.81 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6447,8 +6563,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+12V"
-			(at 170.18 134.62 90)
+		(property "Value" "GND"
+			(at 113.03 135.89 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6456,7 +6572,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 163.83 134.62 0)
+			(at 119.38 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6465,7 +6581,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 163.83 134.62 0)
+			(at 119.38 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6474,7 +6590,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 163.83 134.62 0)
+			(at 119.38 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6483,7 +6599,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9e090824-f008-51cf-be44-1a332013bf25")
+			(uuid "7856f091-b4cf-538b-9a14-348298ff4345")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -6495,8 +6611,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 156.21 137.16 90)
+		(lib_id "power:+12V")
+		(at 144.78 133.35 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6504,7 +6620,7 @@
 		(dnp no)
 		(uuid "fdddaa9f-cb54-5d38-8534-8facc45501bd")
 		(property "Reference" "#PWR25"
-			(at 156.21 132.08 90)
+			(at 144.78 128.27 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6512,8 +6628,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "GND"
-			(at 162.56 137.16 90)
+		(property "Value" "+12V"
+			(at 151.13 133.35 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6521,7 +6637,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 156.21 137.16 0)
+			(at 144.78 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6530,7 +6646,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 156.21 137.16 0)
+			(at 144.78 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6539,7 +6655,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 156.21 137.16 0)
+			(at 144.78 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6548,12 +6664,77 @@
 			)
 		)
 		(pin "1"
-			(uuid "7376ba8d-be56-55ff-9303-d682bfc4ec5b")
+			(uuid "9b601055-6764-5c93-a2f8-2f645e65c795")
 		)
 		(instances
 			(project "postmortem-life-main"
 				(path "/4109797e-3952-5b24-a89c-8792d253c75e"
 					(reference "#PWR25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 144.78 135.89 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "79fd19ec-02e6-5dbf-9bcf-0ab1b7ef7f89")
+		(property "Reference" "#PWR26"
+			(at 144.78 130.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 151.13 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 144.78 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f34bfa32-d6f1-5f85-9e28-3bb3af2df5ba")
+		)
+		(instances
+			(project "postmortem-life-main"
+				(path "/4109797e-3952-5b24-a89c-8792d253c75e"
+					(reference "#PWR26")
 					(unit 1)
 				)
 			)
@@ -6612,10 +6793,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "e5716e66-efad-59f9-9faa-65f4b19ec96d")
+			(uuid "d452b154-fd19-5548-a5a5-49800c3aa4b6")
 		)
 		(pin "2"
-			(uuid "032ae72e-3672-5ecc-99e2-c3122bd291ad")
+			(uuid "2ec2cc74-bebd-5994-ae01-c7ddff76f2cb")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -6681,13 +6862,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "6e5789bb-a201-5878-8cd2-738c55c75809")
+			(uuid "9d36802e-9e4f-5f89-9829-c5bef932c793")
 		)
 		(pin "2"
-			(uuid "f8d3e503-a4c7-59b1-b0ab-2216f5ed97e6")
+			(uuid "b46a2354-fe3e-5e9e-9362-f52b2d1f21c8")
 		)
 		(pin "3"
-			(uuid "c765d718-b71d-5f8f-b8ab-8b4de96967aa")
+			(uuid "846454e6-7839-516e-bf45-d69bbe86eb17")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -6706,8 +6887,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "79fd19ec-02e6-5dbf-9bcf-0ab1b7ef7f89")
-		(property "Reference" "#PWR26"
+		(uuid "b74af526-e2e9-5c03-a7d4-8fcdbae0afef")
+		(property "Reference" "#PWR27"
 			(at 207.01 142.24 0)
 			(effects
 				(font
@@ -6752,12 +6933,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9737b558-08bd-5560-aebc-97f642d7e340")
+			(uuid "1ab0212d-03bd-51bd-b3e1-f83caa376c55")
 		)
 		(instances
 			(project "postmortem-life-main"
 				(path "/4109797e-3952-5b24-a89c-8792d253c75e"
-					(reference "#PWR26")
+					(reference "#PWR27")
 					(unit 1)
 				)
 			)
@@ -6816,10 +6997,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "6568cd7b-d792-5206-9d27-27cd58f5beb9")
+			(uuid "aa35455f-9fd9-5ef8-8c33-fe96c295f597")
 		)
 		(pin "2"
-			(uuid "7105fe88-8dbf-5d0d-b26a-2c9cb958d19e")
+			(uuid "810c8f45-0172-5fb3-92bb-8409db8ae436")
 		)
 		(instances
 			(project "postmortem-life-main"
@@ -6838,8 +7019,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b74af526-e2e9-5c03-a7d4-8fcdbae0afef")
-		(property "Reference" "#PWR27"
+		(uuid "61be2cda-52b3-5e7b-ad78-4f48cf735505")
+		(property "Reference" "#PWR28"
 			(at 236.22 129.54 90)
 			(effects
 				(font
@@ -6884,12 +7065,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bcf99276-2ea3-5a0b-ba36-f525bc707609")
+			(uuid "e4e6a651-6d1b-5da8-b4ad-aef1b991fa17")
 		)
 		(instances
 			(project "postmortem-life-main"
 				(path "/4109797e-3952-5b24-a89c-8792d253c75e"
-					(reference "#PWR27")
+					(reference "#PWR28")
 					(unit 1)
 				)
 			)
