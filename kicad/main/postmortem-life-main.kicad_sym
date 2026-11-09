@@ -1397,7 +1397,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
+		(property "Footprint" "postmortem-life-main:GY-291_ADXL345_Socket"
 			(at 0 0 0)
 			(effects
 				(font

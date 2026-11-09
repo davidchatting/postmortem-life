@@ -11,6 +11,10 @@ or a bump to the accelerometer, wakes the creature.
 
 The schematics have footprints assigned, ready for PCB layout.
 
+## Circuit
+
+![Circuit diagram of the main board and sensor node, with every connection drawn as a wire](docs/circuit.svg)
+
 ## Parts
 
 Quantities cover the main board and both sensor nodes. Reference designators match the
@@ -36,6 +40,7 @@ schematics.
 | TIP120 NPN Darlington, TO-220 | 1 | Q1 (main) | [onsemi datasheet](https://www.onsemi.com/pdf/datasheet/tip120-d.pdf), [DigiKey](https://www.digikey.ca/en/products/detail/onsemi/TIP120/1052441) |
 | 1 kΩ 0.25 W axial resistor | 1 | R1 (main) | [Rapid (pack of 100)](https://www.rapidonline.com/truohm-cr-025-1k-carbon-film-resistor-0-25w-pack-of-100-62-0370) |
 | 1000 µF 10 V radial capacitor, 10 mm, 5 mm lead spacing | 1 | C1 (main) | [DigiKey UK, Panasonic ECA-1AHG102](https://www.digikey.co.uk/en/products/detail/panasonic-industry/ECA-1AHG102/245120) |
+| 1000 µF 25 V low-ESR radial capacitor, 12.5 mm, 5 mm lead spacing | 1 | C2 (main) | [DigiKey, Panasonic EEU-FC1E102B](https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FC1E102B/2689617) |
 
 ### Connectors
 
@@ -47,7 +52,8 @@ schematics.
 | 1x8 female header, 2.54 mm | 1 | U2 (main) | [Pololu 1018](https://www.pololu.com/product/1018) |
 | 1x5 female header, 2.54 mm | 1 | U4 (main) | [Pololu 1015](https://www.pololu.com/product/1015) |
 | 1x3 female header, 2.54 mm | 2 | J1 (node) | [Pololu 1013](https://www.pololu.com/product/1013) |
-| Male pin header strip, 2.54 mm, break to 1x3 | 1 | J2 (main) | [Pimoroni](https://shop.pimoroni.com/products/break-away-headers) |
+| Male pin header strip, 2.54 mm, break to 1x3 and 1x2 | 1 | J2, JP1 (main) | [Pimoroni](https://shop.pimoroni.com/products/break-away-headers) |
+| 2.54 mm shorting jumper | 1 | JP1 (main) | [The Pi Hut (25-pack)](https://thepihut.com/products/2-54mm-shorting-jumpers-25-pack) |
 
 ### Power and speaker
 
@@ -64,7 +70,7 @@ schematics.
 - The GY-291 listing is one seller's version of a common module, so check the pin order
   matches `GND`, `VCC`, `CS`, `INT1`, `INT2`, `SDO`, `SDA`, `SCL`.
 - The PIR listing doesn't name the HW-416A. Check its pin order under the dome.
-- The boost module and amplifier footprints use estimated dimensions. Print the PCB 1:1
+- The boost module, amplifier and accelerometer footprints use estimated dimensions. Print the PCB 1:1
   and check the real modules against it before ordering.
 - The TIP120 is listed as obsolete at DigiKey, though it is still widely sold.
 - These listings were found on 2026-11-09, and stock and URLs may change.
