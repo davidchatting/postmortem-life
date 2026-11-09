@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "postmortem-life-node")(type "KiCad")(uri "${KIPRJMOD}/postmortem-life-node.pretty")(options "")(descr "Project footprints"))
+)
