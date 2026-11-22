@@ -8,6 +8,9 @@
 #include "protocol.h"
 
 const int PIR_PIN = 27;
+// Onboard LED on most ESP32 dev boards. Nothing external may pull it high
+// at reset, or the board will not enter download mode for flashing.
+const int LED_PIN = 2;
 // PIRs give false readings for a while after power-up.
 const uint32_t WARMUP_MS = 60000;
 // How often to repeat the message while motion continues.
@@ -24,6 +27,7 @@ static void sendMotion() {
 void setup() {
   Serial.begin(115200);
   pinMode(PIR_PIN, INPUT_PULLDOWN);
+  pinMode(LED_PIN, OUTPUT);
 
   WiFi.mode(WIFI_STA);
   WiFi.disconnect();
@@ -52,11 +56,15 @@ void loop() {
   uint32_t now = millis();
 
   if (now < WARMUP_MS) {
+    // Slow blink while warming up.
+    digitalWrite(LED_PIN, (now / 500) % 2);
     delay(20);
     return;
   }
 
   bool high = digitalRead(PIR_PIN) == HIGH;
+  // LED on while the PIR sees motion.
+  digitalWrite(LED_PIN, high);
   if (high && (!wasHigh || now - lastSend >= REPEAT_MS)) {
     sendMotion();
     lastSend = now;
