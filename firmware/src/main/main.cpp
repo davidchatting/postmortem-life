@@ -16,11 +16,12 @@
 
 #include "protocol.h"
 
-// ---- Pins (see the main board schematic) -----------------------------------
+// ---- Pins (as on the main board PCB) ---------------------------------------
 const int PIN_SDA = 21;
 const int PIN_SCL = 22;
-const int PIN_SERVO = 27;
-const int PIN_LED = 32;
+const int PIN_SERVO = 13;
+// GPIO2 is a boot strapping pin: the LED driver must not pull it high at reset.
+const int PIN_LED = 2;
 const int PIN_SOUND[] = {26, 25, 33};
 
 // ---- Tuning ----------------------------------------------------------------
