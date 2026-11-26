@@ -14,7 +14,6 @@ pio device monitor           # logs, including accelerometer bump sizes
 |---|---|---|
 | `main` | main | The creature: breathes, wakes on PIR presence or a bump |
 | `node` | PIR nodes | Broadcasts motion over ESP-NOW (ignores the PIR for 60 s after power-up); onboard LED blinks during warm-up, then shows the PIR output |
-| `breathe` | main | Servo and LED breathing only: no WiFi, ESP-NOW, accelerometer or sound |
 
 ## Pins on the main board PCB
 
@@ -29,9 +28,8 @@ enter download mode for flashing.
 ## Open issues
 
 - The servo is driven with ESP32Servo (544-2400 us, as in a test sketch that worked on
-  D13). The builds that use it, `main` and `breathe`, haven't been tested on the PCB
-  since the switch. `breathe` only swings the servo 3 degrees either side of centre,
-  which may be too small to see.
+  D13). `main` hasn't been tested on the PCB since the switch. While dormant it only
+  swings the servo 3 degrees either side of centre, which may be too small to see.
 - The ADXL345 wasn't found on the PCB in an earlier test. `main` now prints an I2C
   scan at boot and tries both addresses (0x53 and 0x1D).
 
