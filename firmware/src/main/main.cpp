@@ -2,8 +2,8 @@
 // presence.
 //
 // Dormant: slow, shallow, dim breathing.
-// Awake:   a startled flash of light, then faster, deeper breathing and the odd
-//          sound.
+// Awake:   a startled flash of light and a sound, then faster, deeper
+//          breathing.
 //
 // One sine wave drives both the rib cage servo and the LEDs, so they move as one
 // body.
@@ -23,7 +23,7 @@ const int PIN_SCL = 22;
 const int PIN_SERVO = 13;
 // GPIO2 is a boot strapping pin: the LED driver must not pull it high at reset.
 const int PIN_LED = 2;
-const int PIN_SOUND[] = {26, 25, 33};
+const int PIN_SOUND = 17;  // the sound board's one trigger, plays T00.WAV
 
 // ---- Tuning ----------------------------------------------------------------
 // Keep below about 0.5 until the boost module has been tested for heat and sag.
@@ -46,15 +46,13 @@ const float WAKE_RISE_S = 1.5, SLEEP_FALL_S = 6.0;
 const float STARTLE_DECAY_S = 0.6;
 
 const uint32_t AWAKE_HOLD_MS = 30000;  // stay awake this long after last presence
-const uint32_t MURMUR_MIN_MS = 8000, MURMUR_MAX_MS = 20000;
 
 // Bump size that wakes the creature, in g. Raise it if the creature's own
 // breathing wakes it; watch "bump" on the serial monitor to choose a value.
 const float ACCEL_WAKE_G = 0.15;
 const uint32_t ACCEL_IGNORE_MS = 5000;  // settling time after boot and after sleep
 
-// Sound board triggers: T00.WAV, T01.WAV, T02.WAV (see README).
-enum Sound { SOUND_WAKE = 0, SOUND_MURMUR = 1, SOUND_SIGH = 2 };
+// The wake sound is T00.WAV on the sound board (see README).
 const uint32_t SOUND_PULSE_MS = 150;  // the board needs more than about 125 ms
 
 // ---- PWM: ESP32Servo allocates both channels, so they can't clash -----------
@@ -63,7 +61,9 @@ Servo servo;
 ESP32PWM led;
 
 // ---- ADXL345 ---------------------------------------------------------------
-const uint8_t ADXL_ADDR = 0x53;
+// 0x53 with SDO low (most GY-291 boards), 0x1D with SDO high.
+const uint8_t ADXL_ADDRS[] = {0x53, 0x1D};
+uint8_t ADXL_ADDR = 0x53;
 const uint8_t REG_DEVID = 0x00, REG_BW_RATE = 0x2C, REG_POWER_CTL = 0x2D;
 const uint8_t REG_DATA_FORMAT = 0x31, REG_DATAX0 = 0x32;
 const float ADXL_LSB_PER_G = 256.0;  // full resolution mode
@@ -73,8 +73,8 @@ bool accelOk = false;
 enum State { DORMANT, AWAKE };
 State state = DORMANT;
 float energy = 0, breathPos = 0, startle = 0;
-uint32_t lastPresence = 0, nextMurmur = 0, accelIgnoreUntil = 0;
-int activeSound = -1;
+uint32_t lastPresence = 0, accelIgnoreUntil = 0;
+bool soundOn = false;
 uint32_t soundEnd = 0;
 volatile bool remotePresence = false;
 
@@ -89,18 +89,18 @@ static void writeServo(float angle) {
   servo.writeMicroseconds(SERVO_MIN_US + (SERVO_MAX_US - SERVO_MIN_US) * angle / 180.0f);
 }
 
-// Trigger pins are pulled low to fire and otherwise left floating.
-static void playSound(int sound) {
-  if (activeSound >= 0) return;
-  digitalWrite(PIN_SOUND[sound], LOW);
-  activeSound = sound;
+// The trigger pin is pulled low to fire and otherwise left floating.
+static void playSound() {
+  if (soundOn) return;
+  digitalWrite(PIN_SOUND, LOW);
+  soundOn = true;
   soundEnd = millis() + SOUND_PULSE_MS;
 }
 
 static void updateSound(uint32_t now) {
-  if (activeSound >= 0 && (int32_t)(now - soundEnd) >= 0) {
-    digitalWrite(PIN_SOUND[activeSound], HIGH);
-    activeSound = -1;
+  if (soundOn && (int32_t)(now - soundEnd) >= 0) {
+    digitalWrite(PIN_SOUND, HIGH);
+    soundOn = false;
   }
 }
 
@@ -112,11 +112,37 @@ static void adxlWrite(uint8_t reg, uint8_t value) {
   Wire.endTransmission();
 }
 
-static bool adxlBegin() {
-  Wire.beginTransmission(ADXL_ADDR);
+// Lists every device that answers on the I2C bus, to help with wiring.
+static void scanI2c() {
+  Serial.print("I2C devices:");
+  int found = 0;
+  for (uint8_t addr = 1; addr < 127; addr++) {
+    Wire.beginTransmission(addr);
+    if (Wire.endTransmission() == 0) {
+      Serial.printf(" 0x%02X", addr);
+      found++;
+    }
+  }
+  Serial.println(found ? "" : " none");
+}
+
+static bool adxlProbe(uint8_t addr) {
+  Wire.beginTransmission(addr);
   Wire.write(REG_DEVID);
   if (Wire.endTransmission(false) != 0) return false;
-  if (Wire.requestFrom(ADXL_ADDR, (uint8_t)1) != 1 || Wire.read() != 0xE5) return false;
+  return Wire.requestFrom(addr, (uint8_t)1) == 1 && Wire.read() == 0xE5;
+}
+
+static bool adxlBegin() {
+  bool ok = false;
+  for (uint8_t addr : ADXL_ADDRS) {
+    if (adxlProbe(addr)) {
+      ADXL_ADDR = addr;
+      ok = true;
+      break;
+    }
+  }
+  if (!ok) return false;
   adxlWrite(REG_BW_RATE, 0x0A);      // 100 Hz
   adxlWrite(REG_DATA_FORMAT, 0x08);  // full resolution, +/-2 g
   adxlWrite(REG_POWER_CTL, 0x08);    // measure
@@ -174,8 +200,7 @@ static void presence(uint32_t now, const char *source) {
     Serial.printf("waking: %s\n", source);
     state = AWAKE;
     startle = 1;
-    nextMurmur = now + random(MURMUR_MIN_MS, MURMUR_MAX_MS);
-    playSound(SOUND_WAKE);
+    playSound();
   }
 }
 
@@ -183,7 +208,6 @@ static void goDormant(uint32_t now) {
   Serial.println("going dormant");
   state = DORMANT;
   accelIgnoreUntil = now + ACCEL_IGNORE_MS;
-  playSound(SOUND_SIGH);
 }
 
 static float mix(float a, float b, float t) { return a + (b - a) * t; }
@@ -210,10 +234,8 @@ static void animate(float dt) {
 void setup() {
   Serial.begin(115200);
 
-  for (int pin : PIN_SOUND) {
-    pinMode(pin, OUTPUT_OPEN_DRAIN);
-    digitalWrite(pin, HIGH);
-  }
+  pinMode(PIN_SOUND, OUTPUT_OPEN_DRAIN);
+  digitalWrite(PIN_SOUND, HIGH);
   servo.setPeriodHertz(50);
   servo.attach(PIN_SERVO, SERVO_MIN_US, SERVO_MAX_US);
   writeServo(SERVO_CENTRE);
@@ -222,11 +244,15 @@ void setup() {
 
   Wire.begin(PIN_SDA, PIN_SCL);
   Wire.setTimeOut(20);
+  scanI2c();
   accelOk = adxlBegin();
-  Serial.println(accelOk ? "ADXL345 found" : "ADXL345 not found: touch wake disabled");
+  if (accelOk) {
+    Serial.printf("ADXL345 found at 0x%02X\n", ADXL_ADDR);
+  } else {
+    Serial.println("ADXL345 not found: touch wake disabled (check SDA D21, SCL D22, power)");
+  }
 
   espNowBegin();
-  randomSeed(esp_random());
   accelIgnoreUntil = millis() + ACCEL_IGNORE_MS;
   Serial.println("creature running");
 }
@@ -250,14 +276,7 @@ void loop() {
     presence(now, "accelerometer");
   }
 
-  if (state == AWAKE) {
-    if (now - lastPresence > AWAKE_HOLD_MS) {
-      goDormant(now);
-    } else if ((int32_t)(now - nextMurmur) >= 0) {
-      playSound(SOUND_MURMUR);
-      nextMurmur = now + random(MURMUR_MIN_MS, MURMUR_MAX_MS);
-    }
-  }
+  if (state == AWAKE && now - lastPresence > AWAKE_HOLD_MS) goDormant(now);
 
   updateSound(now);
   animate(dt);
