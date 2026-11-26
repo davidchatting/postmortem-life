@@ -1,12 +1,20 @@
-// postmortem-life: the creature breathes with its servo and LEDs, and wakes on
-// presence.
+// postmortem-life: the creature breathes, and how fast it breathes depends on
+// how active it is.
 //
-// Dormant: slow, shallow, dim breathing.
-// Awake:   a startled flash of light and a sound, then faster, deeper
-//          breathing.
+// Activity runs from 0 (at rest) to 1 (fully active).
+//   Inputs:  a person near a PIR node raises it a little (up to a cap); being
+//            picked up raises it more, above that cap, and makes it breathe
+//            at once. It fades away on its own over time.
+//   Breath:  activity sets the time between breaths. At the end of each period
+//            the creature breathes:
+//              light  fades in and out, dim at rest, brighter when active;
+//              servo  reaches the top of its swing (only above a minimum
+//                     activity; otherwise it is detached and still);
+//              sound  plays the sample, cut short if the next breath comes first.
 //
-// One sine wave drives both the rib cage servo and the LEDs, so they move as one
-// body.
+// Every number you might want to change is in the Tuning section below. Each
+// step of loop() is one function call, so any input or output can be switched
+// off by commenting out its line.
 #include <Arduino.h>
 #include <ESP32Servo.h>
 #include <WiFi.h>
@@ -23,37 +31,49 @@ const int PIN_SCL = 22;
 const int PIN_SERVO = 13;
 // GPIO2 is a boot strapping pin: the LED driver must not pull it high at reset.
 const int PIN_LED = 2;
-const int PIN_SOUND = 17;  // the sound board's one trigger, plays T00.WAV
+const int PIN_SOUND = 17;  // the sound board's one trigger, plays T00HOLDL.WAV
 
 // ---- Tuning ----------------------------------------------------------------
+// Activity (0 = rest, 1 = fully active)
+const float ACT_PRESENCE = 0.05;    // added per PIR message (nodes repeat every 2 s while they see motion)
+const float ACT_PRESENCE_MAX = 0.5; // presence alone never takes activity above this
+const float ACT_PICKUP = 0.40;      // added each time it is picked up...
+const float ACT_PICKUP_MIN = 0.8;   // ...and it always reaches at least this
+// Picking it up also makes it breathe straight away (light, sound, servo), so
+// there is a reaction even when it is already fully active.
+const float ACT_HALF_LIFE_S = 60;   // activity halves every this many seconds
+
+// Breathing: seconds between breaths, at rest and fully active
+const float BREATH_REST_S = 12.0;
+const float BREATH_ACTIVE_S = 3.0;
+
+// Light: perceived brightness (0-1) of the breath, at rest and fully active
+const float LIGHT_REST = 0.10;
+const float LIGHT_ACTIVE = 1.00;
+const float LIGHT_FADE_IN_S = 0.8;   // ramps up before the breath...
+const float LIGHT_FADE_OUT_S = 1.2;  // ...and back down after it
 // Keep below about 0.5 until the boost module has been tested for heat and sag.
 const float LED_MAX_DUTY = 0.5;
 const float LED_GAMMA = 2.2;
-// LED brightness range (0-1, perceived) at the bottom and top of a breath.
-const float LED_DORMANT_LOW = 0.10, LED_DORMANT_HIGH = 0.35;
-const float LED_AWAKE_LOW = 0.35, LED_AWAKE_HIGH = 1.00;
 
-// Set these to suit your mechanism BEFORE attaching it, to avoid stalling.
-const float SERVO_CENTRE = 90.0;
-const float SERVO_MIN = 60.0, SERVO_MAX = 120.0;
-// How far the rib cage moves either side of centre, in degrees.
-const float SERVO_DORMANT_SWING = 3.0, SERVO_AWAKE_SWING = 10.0;
-// ESP32Servo's defaults, as used by the sketch that worked on this servo.
-const int SERVO_MIN_US = 544, SERVO_MAX_US = 2400;  // 0 and 180 degrees
+// Servo: set these to suit the mechanism BEFORE attaching it, to avoid stalling.
+const float SERVO_ACT_MIN = 0.20;    // below this activity the servo detaches
+const float SERVO_TOP = 100.0;       // degrees, reached at each breath
+const float SERVO_BOTTOM = 80.0;     // degrees, reached halfway between breaths
+const int SERVO_MIN_US = 544, SERVO_MAX_US = 2400;  // ESP32Servo's 0 and 180 degrees
 
-const float BREATH_DORMANT_S = 7.0, BREATH_AWAKE_S = 2.8;
-const float WAKE_RISE_S = 1.5, SLEEP_FALL_S = 6.0;
-const float STARTLE_DECAY_S = 0.6;
+// Sound: the trigger is held low for the length of the sample, or until just
+// before the next breath on shorter breaths (needs T00HOLDL.WAV, see README)
+const float SOUND_ACT_MIN = 0.0;     // no sound on breaths below this activity
+const uint32_t SOUND_MS = 3000;      // the sample is three seconds long
+const uint32_t SOUND_GAP_MS = 100;   // released this long before the next breath, so it retriggers
 
-const uint32_t AWAKE_HOLD_MS = 30000;  // stay awake this long after last presence
+// Pickup: how big a bump counts, in g. Raise it if the creature's own servo
+// sets it off; watch "pickup" on the serial monitor to choose a value.
+const float PICKUP_G = 0.15;
+const uint32_t PICKUP_COOLDOWN_MS = 3000;  // one pickup counts once
 
-// Bump size that wakes the creature, in g. Raise it if the creature's own
-// breathing wakes it; watch "bump" on the serial monitor to choose a value.
-const float ACCEL_WAKE_G = 0.15;
-const uint32_t ACCEL_IGNORE_MS = 5000;  // settling time after boot and after sleep
-
-// The wake sound is T00.WAV on the sound board (see README).
-const uint32_t SOUND_PULSE_MS = 150;  // the board needs more than about 125 ms
+const uint32_t REPORT_MS = 1000;     // serial status line; 0 to turn off
 
 // ---- PWM: ESP32Servo allocates both channels, so they can't clash -----------
 const int LED_FREQ = 1000, LED_BITS = 12;  // TIP120 is slow, so 1 kHz
@@ -70,39 +90,19 @@ const float ADXL_LSB_PER_G = 256.0;  // full resolution mode
 bool accelOk = false;
 
 // ---- State -----------------------------------------------------------------
-enum State { DORMANT, AWAKE };
-State state = DORMANT;
-float energy = 0, breathPos = 0, startle = 0;
-uint32_t lastPresence = 0, accelIgnoreUntil = 0;
-bool soundOn = false;
-uint32_t soundEnd = 0;
+uint32_t now = 0;        // millis() at this step
+float dt = 0;            // seconds since the last step
+float activity = 0;      // 0 to 1
+float breathPhase = 0;   // 0 to 1 through the current period; a breath at 0
+bool breathNow = false;  // true for the one step on which a breath happens
 volatile bool remotePresence = false;
 
-// ---- Outputs ---------------------------------------------------------------
-static void writeLed(float level) {
-  level = constrain(level, 0.0f, 1.0f);
-  led.writeScaled(pow(level, LED_GAMMA) * LED_MAX_DUTY);
-}
+// ---- Helpers ---------------------------------------------------------------
+static float mix(float a, float b, float t) { return a + (b - a) * t; }
 
-// Microseconds rather than whole degrees, so small movements stay smooth.
-static void writeServo(float angle) {
-  servo.writeMicroseconds(SERVO_MIN_US + (SERVO_MAX_US - SERVO_MIN_US) * angle / 180.0f);
-}
+static void logActivity(const char *source) { Serial.printf("%s: activity %.2f\n", source, activity); }
 
-// The trigger pin is pulled low to fire and otherwise left floating.
-static void playSound() {
-  if (soundOn) return;
-  digitalWrite(PIN_SOUND, LOW);
-  soundOn = true;
-  soundEnd = millis() + SOUND_PULSE_MS;
-}
-
-static void updateSound(uint32_t now) {
-  if (soundOn && (int32_t)(now - soundEnd) >= 0) {
-    digitalWrite(PIN_SOUND, HIGH);
-    soundOn = false;
-  }
-}
+static float breathPeriodS() { return mix(BREATH_REST_S, BREATH_ACTIVE_S, activity); }
 
 // ---- Accelerometer ---------------------------------------------------------
 static void adxlWrite(uint8_t reg, uint8_t value) {
@@ -193,41 +193,110 @@ static void espNowBegin() {
   esp_now_register_recv_cb(onReceive);
 }
 
+// ---- Inputs ----------------------------------------------------------------
+// A person near either PIR node.
+static void readPresence() {
+  if (!remotePresence) return;
+  remotePresence = false;
+  if (activity < ACT_PRESENCE_MAX) activity = min(activity + ACT_PRESENCE, ACT_PRESENCE_MAX);
+  logActivity("presence");
+}
+
+// Being picked up (or knocked) shows as a bump on the accelerometer.
+static void readPickup() {
+  static uint32_t ignoreUntil = PICKUP_COOLDOWN_MS;  // let it settle after boot
+  if (!accelOk) return;
+  float bump = readBump();
+  if ((int32_t)(now - ignoreUntil) < 0 || bump < PICKUP_G) return;
+  ignoreUntil = now + PICKUP_COOLDOWN_MS;
+  Serial.printf("bump %.2f g\n", bump);
+  activity = constrain(max(activity + ACT_PICKUP, ACT_PICKUP_MIN), 0.0f, 1.0f);
+  logActivity("pickup");
+  // Bring the next breath forward to just after the sound's release gap, so the
+  // trigger is released and pressed again for a fresh sample.
+  float leadS = 2.0f * SOUND_GAP_MS / 1000;
+  breathPhase = max(breathPhase, 1 - leadS / breathPeriodS());
+}
+
 // ---- Behaviour -------------------------------------------------------------
-static void presence(uint32_t now, const char *source) {
-  lastPresence = now;
-  if (state == DORMANT) {
-    Serial.printf("waking: %s\n", source);
-    state = AWAKE;
-    startle = 1;
-    playSound();
+static void fadeActivity() { activity *= exp2(-dt / ACT_HALF_LIFE_S); }
+
+// Moves through the period between breaths. The phase advances at a rate set by
+// the current activity, so a sudden pickup shortens the breath already under way.
+static void breathe() {
+  breathPhase += dt / breathPeriodS();
+  breathNow = breathPhase >= 1;
+  if (breathNow) breathPhase -= 1;
+}
+
+// ---- Outputs ---------------------------------------------------------------
+static void writeLed(float level) {
+  level = constrain(level, 0.0f, 1.0f);
+  led.writeScaled(pow(level, LED_GAMMA) * LED_MAX_DUTY);
+}
+
+// A pulse that peaks on the breath: fades in over the end of one period and out
+// over the start of the next.
+static void driveLight() {
+  float period = breathPeriodS();
+  float sinceS = breathPhase * period, untilS = period - sinceS;
+  float fadeIn = min(LIGHT_FADE_IN_S, period / 2), fadeOut = min(LIGHT_FADE_OUT_S, period / 2);
+  float pulse = 0;
+  if (untilS < fadeIn) pulse = 1 - untilS / fadeIn;
+  else if (sinceS < fadeOut) pulse = 1 - sinceS / fadeOut;
+  pulse = 0.5f - 0.5f * cos(PI * pulse);  // ease in and out
+  writeLed(pulse * mix(LIGHT_REST, LIGHT_ACTIVE, activity));
+}
+
+static void writeServo(float angle) {
+  servo.writeMicroseconds(SERVO_MIN_US + (SERVO_MAX_US - SERVO_MIN_US) * angle / 180.0f);
+}
+
+// At the top of its swing on each breath, at the bottom halfway between. It only
+// attaches or detaches on a breath, so it always stops and starts at the top.
+static void driveServo() {
+  if (breathNow) {
+    bool wanted = activity >= SERVO_ACT_MIN;
+    if (wanted && !servo.attached()) {
+      servo.setPeriodHertz(50);
+      servo.attach(PIN_SERVO, SERVO_MIN_US, SERVO_MAX_US);
+      Serial.println("servo attached");
+    } else if (!wanted && servo.attached()) {
+      writeServo(SERVO_TOP);
+      servo.detach();
+      Serial.println("servo detached");
+    }
+  }
+  if (!servo.attached()) return;
+  float lift = 0.5f + 0.5f * cos(TWO_PI * breathPhase);  // 1 at the breath
+  writeServo(mix(SERVO_BOTTOM, SERVO_TOP, lift));
+}
+
+// The trigger pin is pulled low to play and otherwise left floating. It is held
+// for the length of the sample, or released just before the next breath if that
+// comes sooner, cutting the sample short (this needs the hold-to-play file name,
+// T00HOLDL.WAV).
+static void driveSound() {
+  static bool playing = false;
+  static uint32_t startedAt = 0;
+  float untilBreathMs = (1 - breathPhase) * breathPeriodS() * 1000;
+  if (playing && (now - startedAt >= SOUND_MS || untilBreathMs < SOUND_GAP_MS)) {
+    digitalWrite(PIN_SOUND, HIGH);
+    playing = false;
+  }
+  if (breathNow && !playing && activity >= SOUND_ACT_MIN) {
+    digitalWrite(PIN_SOUND, LOW);
+    playing = true;
+    startedAt = now;
   }
 }
 
-static void goDormant(uint32_t now) {
-  Serial.println("going dormant");
-  state = DORMANT;
-  accelIgnoreUntil = now + ACCEL_IGNORE_MS;
-}
-
-static float mix(float a, float b, float t) { return a + (b - a) * t; }
-
-static void animate(float dt) {
-  float target = state == AWAKE ? 1 : 0;
-  float tau = state == AWAKE ? WAKE_RISE_S : SLEEP_FALL_S;
-  energy += (target - energy) * min(1.0f, dt / tau);
-  startle *= exp(-dt / STARTLE_DECAY_S);
-
-  breathPos += dt / mix(BREATH_DORMANT_S, BREATH_AWAKE_S, energy);
-  if (breathPos >= 1) breathPos -= 1;
-  float wave = sin(TWO_PI * breathPos);  // -1 to 1
-
-  float light = max(0.5f + 0.5f * wave, startle);
-  writeLed(mix(mix(LED_DORMANT_LOW, LED_AWAKE_LOW, energy), mix(LED_DORMANT_HIGH, LED_AWAKE_HIGH, energy), light));
-
-  // The rib cage follows the pure sine: the startle only shows in the light.
-  float swing = mix(SERVO_DORMANT_SWING, SERVO_AWAKE_SWING, energy);
-  writeServo(constrain(SERVO_CENTRE + swing * wave, SERVO_MIN, SERVO_MAX));
+static void report() {
+  static uint32_t last = 0;
+  if (REPORT_MS == 0 || now - last < REPORT_MS) return;
+  last = now;
+  Serial.printf("activity %.2f  breath every %.1f s  servo %s\n", activity, breathPeriodS(),
+                servo.attached() ? "on" : "off");
 }
 
 // ---- Arduino ---------------------------------------------------------------
@@ -236,11 +305,9 @@ void setup() {
 
   pinMode(PIN_SOUND, OUTPUT_OPEN_DRAIN);
   digitalWrite(PIN_SOUND, HIGH);
-  servo.setPeriodHertz(50);
-  servo.attach(PIN_SERVO, SERVO_MIN_US, SERVO_MAX_US);
-  writeServo(SERVO_CENTRE);
   led.attachPin(PIN_LED, LED_FREQ, LED_BITS);
   writeLed(0);
+  // The servo stays detached until activity first reaches SERVO_ACT_MIN.
 
   Wire.begin(PIN_SDA, PIN_SCL);
   Wire.setTimeOut(20);
@@ -249,35 +316,31 @@ void setup() {
   if (accelOk) {
     Serial.printf("ADXL345 found at 0x%02X\n", ADXL_ADDR);
   } else {
-    Serial.println("ADXL345 not found: touch wake disabled (check SDA D21, SCL D22, power)");
+    Serial.println("ADXL345 not found: pickup disabled (check SDA D21, SCL D22, power)");
   }
 
   espNowBegin();
-  accelIgnoreUntil = millis() + ACCEL_IGNORE_MS;
   Serial.println("creature running");
 }
 
 void loop() {
   static uint32_t last = millis();
-  uint32_t now = millis();
-  if (now - last < 10) return;
-  float dt = (now - last) / 1000.0f;
+  now = millis();
+  if (now - last < 10) return;  // about 100 steps a second
+  dt = (now - last) / 1000.0f;
   last = now;
 
-  if (remotePresence) {
-    remotePresence = false;
-    presence(now, "PIR");
-  }
+  // Inputs
+  readPresence();
+  readPickup();
 
-  // Only dormant: when awake its own bigger movements would keep it awake.
-  float bump = accelOk ? readBump() : 0;
-  if (state == DORMANT && (int32_t)(now - accelIgnoreUntil) >= 0 && bump > ACCEL_WAKE_G) {
-    Serial.printf("bump %.2f g\n", bump);
-    presence(now, "accelerometer");
-  }
+  // Behaviour
+  fadeActivity();
+  breathe();
 
-  if (state == AWAKE && now - lastPresence > AWAKE_HOLD_MS) goDormant(now);
-
-  updateSound(now);
-  animate(dt);
+  // Outputs
+  driveLight();
+  driveServo();
+  driveSound();
+  report();
 }

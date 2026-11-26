@@ -1,8 +1,9 @@
 # postmortem-life
 
-An illusion of life from movement, sound and light. A servo expands the rib cage in a
-shallow sine wave and an LED strip breathes with it. Presence, from two PIR sensor nodes
-or a bump to the accelerometer, wakes the creature.
+An illusion of life from movement, sound and light. The creature breathes with a servo,
+an LED strip and a sound, faster and brighter the more active it is. People nearby (two
+PIR sensor nodes) and being picked up (an accelerometer) raise its activity, which fades
+over time.
 
 - `firmware/`: PlatformIO project with the `main` and `node` builds. See its README.
 - `kicad/main/`: main board schematic (KiCad 9).

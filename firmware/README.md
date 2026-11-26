@@ -1,18 +1,21 @@
 # Creature firmware
 
-An illusion of life from movement, sound and light. The main board breathes with
-its servo and LED strip; presence from the PIR nodes or a bump to the accelerometer
-wakes it.
+An illusion of life from movement, sound and light. The main board keeps an activity
+level from 0 (rest) to 1 (active). Presence at a PIR node raises it a little, being
+picked up raises it more, and it fades over time. Activity sets the time between
+breaths. On each breath the LEDs fade in and out (brighter when more active), the
+sound plays, and above a minimum activity the servo reaches the top of its swing;
+below that the servo is detached.
 
 ```
 pio run -e main -t upload    # the creature
 pio run -e node -t upload    # each of the two PIR sensor nodes
-pio device monitor           # logs, including accelerometer bump sizes
+pio device monitor           # logs: activity, breath period, bump sizes
 ```
 
 | Build | Board | What it does |
 |---|---|---|
-| `main` | main | The creature: breathes, wakes on PIR presence or a bump |
+| `main` | main | The creature: breathes faster with presence and pickup |
 | `node` | PIR nodes | Broadcasts motion over ESP-NOW (ignores the PIR for 60 s after power-up); onboard LED blinks during warm-up, then shows the PIR output |
 
 ## Pins on the main board PCB
@@ -28,26 +31,40 @@ enter download mode for flashing.
 ## Open issues
 
 - The servo is driven with ESP32Servo (544-2400 us, as in a test sketch that worked on
-  D13). `main` hasn't been tested on the PCB since the switch. While dormant it only
-  swings the servo 3 degrees either side of centre, which may be too small to see.
+  D13). `main` hasn't been tested on the PCB since the switch.
+- The servo moving may itself register as a pickup on the accelerometer. If activity
+  keeps topping itself up, raise `PICKUP_G`.
 - The ADXL345 wasn't found on the PCB in an earlier test. `main` now prints an I2C
   scan at boot and tries both addresses (0x53 and 0x1D).
 
 ## Before first power-up
 
 1. Set the boost module to 12 V before connecting the LED strip.
-2. Disconnect the servo from its mechanism, then set `SERVO_CENTRE`, `SERVO_MIN` and
-   `SERVO_MAX` in `src/main/main.cpp` so it can't reach a hard stop.
-3. Copy the wake sound to the sound board over its USB port as `T00.WAV`, on the
-   trigger wired to GPIO17. It plays once each time the creature wakes.
+2. Disconnect the servo from its mechanism, then set `SERVO_TOP` and `SERVO_BOTTOM`
+   in `src/main/main.cpp` so it can't reach a hard stop.
+3. Copy the breath sound (three seconds) to the sound board over its USB port as
+   `T00HOLDL.WAV`, on the trigger wired to GPIO17. The `HOLDL` (hold to play) name
+   matters: on breaths shorter than the sample the trigger is released just before
+   the next breath, which only cuts the sound short in hold mode. A plain `T00.WAV`
+   always plays to the end.
 
 ## Tuning
 
-Everything is at the top of `src/main/main.cpp`.
+Everything is in the Tuning section at the top of `src/main/main.cpp`.
 
-- `ACCEL_WAKE_G`: raise it if the creature's own breathing wakes it.
+- `ACT_PRESENCE`, `ACT_PICKUP`, `ACT_HALF_LIFE_S`: how much each input adds, and how
+  fast activity fades.
+- `ACT_PRESENCE_MAX`, `ACT_PICKUP_MIN`: presence alone stops at the first; a pickup
+  always reaches at least the second, and also makes it breathe at once, so being
+  picked up always looks different from someone walking past.
+- `BREATH_REST_S`, `BREATH_ACTIVE_S`: time between breaths at rest and fully active.
+- `LIGHT_REST`, `LIGHT_ACTIVE`, `LIGHT_FADE_IN_S`, `LIGHT_FADE_OUT_S`: the light pulse.
+- `SERVO_ACT_MIN`: the servo detaches below this activity.
+- `SOUND_ACT_MIN`, `SOUND_MS`, `SOUND_GAP_MS`: which breaths get the sound, the
+  sample length, and how long before the next breath the trigger is released.
+- `PICKUP_G`: bump size that counts as a pickup.
 - `LED_MAX_DUTY`: leave at 0.5 until the boost module is tested for heat and sag.
-- `AWAKE_HOLD_MS`: how long it stays awake after the last presence.
-- `BREATH_DORMANT_S`, `BREATH_AWAKE_S`: breath length.
+
+Each input and output is one line in `loop()`; comment a line out to switch it off.
 
 PIR nodes ignore motion for the first 60 seconds after power-up while the sensor settles.
