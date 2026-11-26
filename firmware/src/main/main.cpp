@@ -58,8 +58,11 @@ const float LED_GAMMA = 2.2;
 
 // Servo: set these to suit the mechanism BEFORE attaching it, to avoid stalling.
 const float SERVO_ACT_MIN = 0.20;    // below this activity the servo detaches
-const float SERVO_TOP = 100.0;       // degrees, reached at each breath
-const float SERVO_BOTTOM = 80.0;     // degrees, reached halfway between breaths
+const float SERVO_CENTRE = 90.0;
+const float SERVO_MIN = 60.0, SERVO_MAX = 120.0;  // hard limits: never driven outside these
+// Degrees either side of centre, at rest and fully active: the top of the swing
+// (centre + swing) on each breath, the bottom (centre - swing) halfway between.
+const float SERVO_REST_SWING = 3.0, SERVO_ACTIVE_SWING = 10.0;
 const int SERVO_MIN_US = 544, SERVO_MAX_US = 2400;  // ESP32Servo's 0 and 180 degrees
 
 // Sound: the trigger is held low for the length of the sample, or until just
@@ -249,6 +252,7 @@ static void driveLight() {
 }
 
 static void writeServo(float angle) {
+  angle = constrain(angle, SERVO_MIN, SERVO_MAX);
   servo.writeMicroseconds(SERVO_MIN_US + (SERVO_MAX_US - SERVO_MIN_US) * angle / 180.0f);
 }
 
@@ -262,14 +266,13 @@ static void driveServo() {
       servo.attach(PIN_SERVO, SERVO_MIN_US, SERVO_MAX_US);
       Serial.println("servo attached");
     } else if (!wanted && servo.attached()) {
-      writeServo(SERVO_TOP);
       servo.detach();
       Serial.println("servo detached");
     }
   }
   if (!servo.attached()) return;
-  float lift = 0.5f + 0.5f * cos(TWO_PI * breathPhase);  // 1 at the breath
-  writeServo(mix(SERVO_BOTTOM, SERVO_TOP, lift));
+  float swing = mix(SERVO_REST_SWING, SERVO_ACTIVE_SWING, activity);
+  writeServo(SERVO_CENTRE + swing * cos(TWO_PI * breathPhase));  // top at the breath
 }
 
 // The trigger pin is pulled low to play and otherwise left floating. It is held

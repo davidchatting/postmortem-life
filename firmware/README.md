@@ -40,8 +40,9 @@ enter download mode for flashing.
 ## Before first power-up
 
 1. Set the boost module to 12 V before connecting the LED strip.
-2. Disconnect the servo from its mechanism, then set `SERVO_TOP` and `SERVO_BOTTOM`
-   in `src/main/main.cpp` so it can't reach a hard stop.
+2. Disconnect the servo from its mechanism, then set `SERVO_CENTRE`, `SERVO_MIN` and
+   `SERVO_MAX` in `src/main/main.cpp` so it can't reach a hard stop. Every servo
+   position is clamped to `SERVO_MIN`-`SERVO_MAX`.
 3. Copy the breath sound (three seconds) to the sound board over its USB port as
    `T00HOLDL.WAV`, on the trigger wired to GPIO17. The `HOLDL` (hold to play) name
    matters: on breaths shorter than the sample the trigger is released just before
@@ -60,6 +61,7 @@ Everything is in the Tuning section at the top of `src/main/main.cpp`.
 - `BREATH_REST_S`, `BREATH_ACTIVE_S`: time between breaths at rest and fully active.
 - `LIGHT_REST`, `LIGHT_ACTIVE`, `LIGHT_FADE_IN_S`, `LIGHT_FADE_OUT_S`: the light pulse.
 - `SERVO_ACT_MIN`: the servo detaches below this activity.
+- `SERVO_REST_SWING`, `SERVO_ACTIVE_SWING`: degrees either side of `SERVO_CENTRE`.
 - `SOUND_ACT_MIN`, `SOUND_MS`, `SOUND_GAP_MS`: which breaths get the sound, the
   sample length, and how long before the next breath the trigger is released.
 - `PICKUP_G`: bump size that counts as a pickup.
