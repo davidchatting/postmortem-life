@@ -1,6 +1,7 @@
 // postmortem-life, breathing only: one sine wave drives the rib cage servo and
 // the LEDs. No WiFi, ESP-NOW, accelerometer or sound.
 #include <Arduino.h>
+#include <ESP32Servo.h>
 
 // ---- Pins (as on the main board PCB) ---------------------------------------
 const int PIN_SERVO = 13;
@@ -20,30 +21,30 @@ const float LED_LOW = 0.10, LED_HIGH = 0.35;
 const float SERVO_CENTRE = 90.0;
 const float SERVO_MIN = 60.0, SERVO_MAX = 120.0;
 const float SERVO_SWING = 3.0;  // degrees either side of centre
-const int SERVO_MIN_US = 1000, SERVO_MAX_US = 2000;  // 0 and 180 degrees
+// ESP32Servo's defaults, as used by the sketch that worked on this servo.
+const int SERVO_MIN_US = 544, SERVO_MAX_US = 2400;  // 0 and 180 degrees
 
-// ---- LEDC (channels 0/1 share a timer, as do 2/3) --------------------------
-const int LED_CHANNEL = 0, LED_FREQ = 1000, LED_BITS = 12;  // TIP120 is slow, so 1 kHz
-const int SERVO_CHANNEL = 2, SERVO_FREQ = 50, SERVO_BITS = 16;
+// ---- PWM: ESP32Servo allocates both channels, so they can't clash -----------
+const int LED_FREQ = 1000, LED_BITS = 12;  // TIP120 is slow, so 1 kHz
+Servo servo;
+ESP32PWM led;
 
 static void writeLed(float level) {
   level = constrain(level, 0.0f, 1.0f);
-  float duty = pow(level, LED_GAMMA) * LED_MAX_DUTY;
-  ledcWrite(LED_CHANNEL, (uint32_t)(duty * ((1 << LED_BITS) - 1)));
+  led.writeScaled(pow(level, LED_GAMMA) * LED_MAX_DUTY);
 }
 
+// Microseconds rather than whole degrees, so small movements stay smooth.
 static void writeServo(float angle) {
-  float us = SERVO_MIN_US + (SERVO_MAX_US - SERVO_MIN_US) * angle / 180.0f;
-  ledcWrite(SERVO_CHANNEL, (uint32_t)(us / (1000000.0f / SERVO_FREQ) * ((1 << SERVO_BITS) - 1)));
+  servo.writeMicroseconds(SERVO_MIN_US + (SERVO_MAX_US - SERVO_MIN_US) * angle / 180.0f);
 }
 
 void setup() {
-  ledcSetup(LED_CHANNEL, LED_FREQ, LED_BITS);
-  ledcAttachPin(PIN_LED, LED_CHANNEL);
-  writeLed(0);
-  ledcSetup(SERVO_CHANNEL, SERVO_FREQ, SERVO_BITS);
+  servo.setPeriodHertz(50);
+  servo.attach(PIN_SERVO, SERVO_MIN_US, SERVO_MAX_US);
   writeServo(SERVO_CENTRE);
-  ledcAttachPin(PIN_SERVO, SERVO_CHANNEL);
+  led.attachPin(PIN_LED, LED_FREQ, LED_BITS);
+  writeLed(0);
 }
 
 void loop() {

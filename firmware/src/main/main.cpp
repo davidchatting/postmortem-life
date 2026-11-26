@@ -8,6 +8,7 @@
 // One sine wave drives both the rib cage servo and the LEDs, so they move as one
 // body.
 #include <Arduino.h>
+#include <ESP32Servo.h>
 #include <WiFi.h>
 #include <Wire.h>
 #include <esp_now.h>
@@ -37,7 +38,8 @@ const float SERVO_CENTRE = 90.0;
 const float SERVO_MIN = 60.0, SERVO_MAX = 120.0;
 // How far the rib cage moves either side of centre, in degrees.
 const float SERVO_DORMANT_SWING = 3.0, SERVO_AWAKE_SWING = 10.0;
-const int SERVO_MIN_US = 1000, SERVO_MAX_US = 2000;  // 0 and 180 degrees
+// ESP32Servo's defaults, as used by the sketch that worked on this servo.
+const int SERVO_MIN_US = 544, SERVO_MAX_US = 2400;  // 0 and 180 degrees
 
 const float BREATH_DORMANT_S = 7.0, BREATH_AWAKE_S = 2.8;
 const float WAKE_RISE_S = 1.5, SLEEP_FALL_S = 6.0;
@@ -55,9 +57,10 @@ const uint32_t ACCEL_IGNORE_MS = 5000;  // settling time after boot and after sl
 enum Sound { SOUND_WAKE = 0, SOUND_MURMUR = 1, SOUND_SIGH = 2 };
 const uint32_t SOUND_PULSE_MS = 150;  // the board needs more than about 125 ms
 
-// ---- LEDC (timer pairs: channels 0/1 share a timer, as do 2/3) --------------
-const int LED_CHANNEL = 0, LED_FREQ = 1000, LED_BITS = 12;  // TIP120 is slow, so 1 kHz
-const int SERVO_CHANNEL = 2, SERVO_FREQ = 50, SERVO_BITS = 16;
+// ---- PWM: ESP32Servo allocates both channels, so they can't clash -----------
+const int LED_FREQ = 1000, LED_BITS = 12;  // TIP120 is slow, so 1 kHz
+Servo servo;
+ESP32PWM led;
 
 // ---- ADXL345 ---------------------------------------------------------------
 const uint8_t ADXL_ADDR = 0x53;
@@ -78,13 +81,12 @@ volatile bool remotePresence = false;
 // ---- Outputs ---------------------------------------------------------------
 static void writeLed(float level) {
   level = constrain(level, 0.0f, 1.0f);
-  float duty = pow(level, LED_GAMMA) * LED_MAX_DUTY;
-  ledcWrite(LED_CHANNEL, (uint32_t)(duty * ((1 << LED_BITS) - 1)));
+  led.writeScaled(pow(level, LED_GAMMA) * LED_MAX_DUTY);
 }
 
+// Microseconds rather than whole degrees, so small movements stay smooth.
 static void writeServo(float angle) {
-  float us = SERVO_MIN_US + (SERVO_MAX_US - SERVO_MIN_US) * angle / 180.0f;
-  ledcWrite(SERVO_CHANNEL, (uint32_t)(us / (1000000.0f / SERVO_FREQ) * ((1 << SERVO_BITS) - 1)));
+  servo.writeMicroseconds(SERVO_MIN_US + (SERVO_MAX_US - SERVO_MIN_US) * angle / 180.0f);
 }
 
 // Trigger pins are pulled low to fire and otherwise left floating.
@@ -212,12 +214,11 @@ void setup() {
     pinMode(pin, OUTPUT_OPEN_DRAIN);
     digitalWrite(pin, HIGH);
   }
-  ledcSetup(LED_CHANNEL, LED_FREQ, LED_BITS);
-  ledcAttachPin(PIN_LED, LED_CHANNEL);
-  writeLed(0);
-  ledcSetup(SERVO_CHANNEL, SERVO_FREQ, SERVO_BITS);
+  servo.setPeriodHertz(50);
+  servo.attach(PIN_SERVO, SERVO_MIN_US, SERVO_MAX_US);
   writeServo(SERVO_CENTRE);
-  ledcAttachPin(PIN_SERVO, SERVO_CHANNEL);
+  led.attachPin(PIN_LED, LED_FREQ, LED_BITS);
+  writeLed(0);
 
   Wire.begin(PIN_SDA, PIN_SCL);
   Wire.setTimeOut(20);
