@@ -4,7 +4,7 @@ The breathing "techno-flesh" form made for **Postmortem Life**, an exhibition by
 Stacey Pitsillides and Ellen Sampson at Gallery North, Northumbria University, Newcastle
 upon Tyne (26 November – 16 December 2026).
 
-This repository documents the creature: how it works, its circuits, 3D models and
+This repository documents the techno-flesh form: how it works, its circuits, 3D models and
 firmware.
 
 ## The exhibition
@@ -18,9 +18,9 @@ are invited to sit, hold it and breathe with it.
 
 - [Exhibition page](https://www.northumbria.ac.uk/about-us/our-schools/school-of-design-arts-and-creative-industries/gallery-north/postmortem-life/)
 
-## The creature
+## The techno-flesh form
 
-An illusion of life from movement, sound and light. The creature breathes: a servo
+An illusion of life from movement, sound and light. The form breathes: a servo
 moves its body, a sound board plays a breath and an LED strip glows from inside. The
 more active it is, the faster and brighter it breathes. People nearby (seen by two PIR
 sensor nodes) and being picked up (felt by an accelerometer) raise its activity, which
@@ -36,13 +36,13 @@ fades back to rest over a few minutes.
 
 | Folder | Contents |
 |---|---|
-| [`firmware/`](firmware/) | PlatformIO project: the `main` build for the creature and the `node` build for the two PIR sensor nodes. Its README covers flashing, tuning and the first power-up. |
+| [`firmware/`](firmware/) | PlatformIO project: the `main` build for the form and the `node` build for the two PIR sensor nodes. Its README covers flashing, tuning and the first power-up. |
 | [`kicad/main/`](kicad/main/) | Main board schematic and PCB (KiCad 9). |
 | [`kicad/node/`](kicad/node/) | PIR sensor node schematic, built twice. Each node runs from a USB adapter. |
 | [`docs/parts.md`](docs/parts.md) | Parts list with suppliers. |
 | [`docs/circuit.svg`](docs/circuit.svg) | Wired circuit diagram of the main board and a sensor node. |
 | [`3d/`](3d/) | 3D models: the body, servo mechanism and enclosures (to be added). |
-| [`docs/photos/`](docs/photos/) | Photos of the creature and installation (to be added). |
+| [`docs/photos/`](docs/photos/) | Photos of the form and installation (to be added). |
 
 The KiCad main board project and `docs/circuit.svg` are out of date. The built PCB moved
 the servo to D13, the LEDs to D2 and the sound trigger to GPIO17; the firmware has the

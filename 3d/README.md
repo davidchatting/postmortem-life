@@ -1,6 +1,6 @@
 # 3D models
 
-Models for the creature's body, servo mechanism and enclosures.
+Models for the techno-flesh form's body, servo mechanism and enclosures.
 
 Suggested layout, one folder per part:
 
