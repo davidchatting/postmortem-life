@@ -16,3 +16,6 @@ that appears.
   22 kHz WAV keeps the file small.
 
 Original or higher-quality versions of the sound can go here too, under any other name.
+
+The sample is not covered by the repository's MIT licence: all rights reserved, used
+with permission.

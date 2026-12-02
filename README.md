@@ -37,3 +37,10 @@ activity, which fades back to rest over a few minutes.
 - **Wearable design and fabrication:** Anna Popovich
 - **Sound design:** Andy Olley
 - **Creative technologists:** David Chatting and Clive Wright
+
+## Licence
+
+The software, electronics and fabrication files are released under the
+[MIT licence](LICENSE). This excludes the breath sample in [`sound/`](sound/) (sound design
+by Andy Olley) and the photos in [`fabrication/photos/`](fabrication/photos/), which
+are all rights reserved and used here with permission.
