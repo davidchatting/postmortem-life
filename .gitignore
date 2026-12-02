@@ -8,4 +8,3 @@ fp-info-cache
 _autosave-*
 ~*.lck
 /software/.vscode
-/firmware/.vscode
