@@ -1,7 +1,7 @@
 # Parts
 
 Quantities cover the main board and both sensor nodes. Reference designators match the
-schematics in [`kicad/`](../kicad/).
+schematics in [`kicad/`](kicad/).
 
 ## Modules
 

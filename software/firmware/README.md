@@ -10,20 +10,20 @@ it to centre. Below a minimum activity the servo stays detached. After
 `LIGHT_START_DELAY_S` the LEDs pulse, brighter when more active.
 
 ```
-pio run -e main -t upload    # the form
+pio run -e main -t upload    # the wearable
 pio run -e node -t upload    # each of the two PIR sensor nodes
 pio device monitor           # logs: activity, breath period, bump sizes
 ```
 
 | Build | Board | What it does |
 |---|---|---|
-| `main` | main | The form: breathes faster with presence and pickup |
+| `main` | main | The wearable: breathes faster with presence and pickup |
 | `node` | PIR nodes | Broadcasts motion over ESP-NOW (ignores the PIR for 60 s after power-up); onboard LED blinks during warm-up, then shows the PIR output |
 
 ## Pins on the main board PCB
 
 Servo D13, LEDs D2 (through the TIP120), sound trigger GPIO17 (one trigger only),
-accelerometer SDA D21 / SCL D22. [`docs/circuit.svg`](../docs/circuit.svg) shows these
+accelerometer SDA D21 / SCL D22. [`electronics/circuit.svg`](../../electronics/circuit.svg) shows these
 pins; the KiCad main board project predates them and is out of date.
 
 GPIO2 is a boot strapping pin: nothing may pull it high at reset, or the board won't
@@ -42,11 +42,11 @@ enter download mode for flashing.
 2. Disconnect the servo from its mechanism, then set `SERVO_CENTRE`, `SERVO_MIN` and
    `SERVO_MAX` in `src/main/main.cpp` so it can't reach a hard stop. Every servo
    position is clamped to `SERVO_MIN`-`SERVO_MAX`.
-3. Copy the breath sound (three seconds, [`sound/T00HOLDL.WAV`](../sound/)) to the sound
-   board over its USB port as `T00HOLDL.WAV`, on the trigger wired to GPIO17. The
-   `HOLDL` (hold to play) name matters: on breaths shorter than the sample the trigger
-   is released just before the next breath, which only cuts the sound short in hold
-   mode. A plain `T00.WAV` always plays to the end.
+3. Copy the breath sound (three seconds, [`software/sound/T00HOLDL.WAV`](../sound/))
+   to the sound board over its USB port as `T00HOLDL.WAV`, on the trigger wired to
+   GPIO17. The `HOLDL` (hold to play) name matters: on breaths shorter than the sample
+   the trigger is released just before the next breath, which only cuts the sound
+   short in hold mode. A plain `T00.WAV` always plays to the end.
 
 ## Tuning
 
