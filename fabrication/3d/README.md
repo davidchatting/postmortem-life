@@ -1,7 +1,7 @@
 # 3D models
 
 Printable parts, designed in Fusion 360, as binary STL in millimetres. The folders match
-the `main` and `node` builds in [`software/firmware/`](../../software/firmware/) and
+the `main` and `node` builds in [`software/`](../../software/) and
 [`electronics/kicad/`](../../electronics/kicad/).
 
 ## `main/`: main board housing and breathing mechanism

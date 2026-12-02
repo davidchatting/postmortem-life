@@ -26,7 +26,8 @@ activity, which fades back to rest over a few minutes.
 
 | Folder | Contents |
 |---|---|
-| [`software/`](software/) | [`firmware/`](software/firmware/): PlatformIO project with the `main` build for the wearable and the `node` build for the two PIR sensor nodes; its README covers flashing, tuning and the first power-up. [`sound/`](software/sound/): the breath sample for the sound board. |
+| [`software/`](software/) | PlatformIO project for the ESP32 boards: the `main` build for the wearable and the `node` build for the two PIR sensor nodes. Its README covers flashing, tuning and the first power-up. |
+| [`sound/`](sound/) | The breath sample for the sound board, and how to install it. |
 | [`electronics/`](electronics/) | [`circuit.svg`](electronics/circuit.svg): wired circuit diagram of the main board and a sensor node. [`parts.md`](electronics/parts.md): parts list with suppliers. [`kicad/`](electronics/kicad/): the final main board schematic, PCB and JLCPCB fabrication files, and the PIR sensor node schematic (KiCad 9). |
 | [`fabrication/`](fabrication/) | [`3d/`](fabrication/3d/): 3D models of the main housing, speaker grill and rib pusher, and the PIR node enclosures, with STLs made from STEP files. [`photos/`](fabrication/photos/): photos of the build. |
 

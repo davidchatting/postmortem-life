@@ -9,9 +9,9 @@ that appears.
 
 - `T00` is trigger 0, the one the main board drives (GPIO17).
 - `HOLDL` (hold to play) lets the firmware cut the sound short on fast breaths. A plain
-  `T00.WAV` would always play to the end. See [`firmware/README.md`](../firmware/README.md).
+  `T00.WAV` would always play to the end. See [`software/README.md`](../software/README.md).
 - The firmware expects the sample to be three seconds long (`SOUND_MS` in
-  `software/firmware/src/main/main.cpp`). Change that if the sample changes.
+  `software/src/main/main.cpp`). Change that if the sample changes.
 - The board plays WAV (16-bit PCM, up to 44.1 kHz, mono or stereo) or OGG. A mono
   22 kHz WAV keeps the file small.
 
