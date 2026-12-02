@@ -22,9 +22,10 @@ pio device monitor           # logs: activity, breath period, bump sizes
 
 ## Pins on the main board PCB
 
-Servo D13, LEDs D2 (through the TIP120), sound trigger GPIO17 (one trigger only),
-accelerometer SDA D21 / SCL D22. [`electronics/circuit.svg`](../../electronics/circuit.svg) shows these
-pins; the KiCad main board project predates them and is out of date.
+Servo D13, LEDs D2 (through the FQP30N06L MOSFET), accelerometer SDA D21 / SCL D22,
+sound triggers #0, #1 and #2 on GPIO17, D18 and D19. The firmware uses only #0
+(GPIO17). See [`electronics/circuit.svg`](../../electronics/circuit.svg) and the KiCad
+project in [`electronics/kicad/main/`](../../electronics/kicad/main/).
 
 GPIO2 is a boot strapping pin: nothing may pull it high at reset, or the board won't
 enter download mode for flashing.

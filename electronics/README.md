@@ -1,8 +1,10 @@
 # Electronics
 
 - [`circuit.svg`](circuit.svg): wired circuit diagram of the main board and a sensor
-  node, matching the built PCB and the firmware.
+  node, drawn from the final PCB design and matching the firmware.
 - [`parts.md`](parts.md): parts list with suppliers.
-- [`kicad/main/`](kicad/main/): main board schematic and PCB (KiCad 9). Out of date: it
-  predates the built PCB's pins and USB-C power input.
+- [`kicad/main/`](kicad/main/): final main board design (KiCad 9 project `tuesday`):
+  schematic, 70 × 55 mm PCB, and the Gerber and drill files sent to JLCPCB
+  ([`jlcpcb/`](kicad/main/jlcpcb/), zipped as [`jlcpcb.zip`](kicad/main/jlcpcb.zip)).
+  The ADXL345, PAM8302 and USB-C PD trigger sit on the reverse of the board.
 - [`kicad/node/`](kicad/node/): PIR sensor node schematic, built twice.
