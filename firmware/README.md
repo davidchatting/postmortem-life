@@ -45,8 +45,8 @@ enter download mode for flashing.
 2. Disconnect the servo from its mechanism, then set `SERVO_CENTRE`, `SERVO_MIN` and
    `SERVO_MAX` in `src/main/main.cpp` so it can't reach a hard stop. Every servo
    position is clamped to `SERVO_MIN`-`SERVO_MAX`.
-3. Copy the breath sound (three seconds) to the sound board over its USB port as
-   `T00HOLDL.WAV`, on the trigger wired to GPIO17. The `HOLDL` (hold to play) name
+3. Copy the breath sound (three seconds, [`sound/T00HOLDL.WAV`](../sound/)) to the sound
+   board over its USB port as `T00HOLDL.WAV`, on the trigger wired to GPIO17. The `HOLDL` (hold to play) name
    matters: on breaths shorter than the sample the trigger is released just before
    the next breath, which only cuts the sound short in hold mode. A plain `T00.WAV`
    always plays to the end.

@@ -39,6 +39,7 @@ fades back to rest over a few minutes.
 | [`firmware/`](firmware/) | PlatformIO project: the `main` build for the form and the `node` build for the two PIR sensor nodes. Its README covers flashing, tuning and the first power-up. |
 | [`kicad/main/`](kicad/main/) | Main board schematic and PCB (KiCad 9). |
 | [`kicad/node/`](kicad/node/) | PIR sensor node schematic, built twice. Each node runs from a USB adapter. |
+| [`sound/`](sound/) | The breath sample for the sound board, and how to install it. |
 | [`docs/parts.md`](docs/parts.md) | Parts list with suppliers. |
 | [`docs/circuit.svg`](docs/circuit.svg) | Wired circuit diagram of the main board and a sensor node. |
 | [`3d/`](3d/) | 3D models: the main housing, speaker grill and rib pusher, and the PIR node enclosures. |
