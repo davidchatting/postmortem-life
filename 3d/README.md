@@ -3,7 +3,7 @@
 Printable parts, designed in Fusion 360, as binary STL in millimetres. The folders match
 the `main` and `node` builds in [`firmware/`](../firmware/) and [`kicad/`](../kicad/).
 
-## `main/`: inside the techno-flesh form
+## `main/`: main board housing and breathing mechanism
 
 | File | Size (mm) | What it is |
 |---|---|---|

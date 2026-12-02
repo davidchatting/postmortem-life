@@ -1,4 +1,4 @@
-# Techno-flesh form firmware
+# Firmware
 
 An illusion of life from movement, sound and light. The main board keeps an activity
 level from 0 (rest) to 1 (active). Presence at a PIR node raises it a little, being
@@ -10,14 +10,14 @@ it to centre. Below a minimum activity the servo stays detached. After
 `LIGHT_START_DELAY_S` the LEDs pulse, brighter when more active.
 
 ```
-pio run -e main -t upload    # the techno-flesh form
+pio run -e main -t upload    # the form
 pio run -e node -t upload    # each of the two PIR sensor nodes
 pio device monitor           # logs: activity, breath period, bump sizes
 ```
 
 | Build | Board | What it does |
 |---|---|---|
-| `main` | main | The techno-flesh form: breathes faster with presence and pickup |
+| `main` | main | The form: breathes faster with presence and pickup |
 | `node` | PIR nodes | Broadcasts motion over ESP-NOW (ignores the PIR for 60 s after power-up); onboard LED blinks during warm-up, then shows the PIR output |
 
 ## Pins on the main board PCB
