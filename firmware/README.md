@@ -22,9 +22,8 @@ pio device monitor           # logs: activity, breath period, bump sizes
 
 ## Pins on the main board PCB
 
-Servo D13, LEDs D2 (through the TIP120), sound trigger GPIO17 (one trigger only).
-The accelerometer is assumed to be on SDA D21 / SCL D22, from the old schematic, and
-hasn't been confirmed on the PCB. [`docs/circuit.svg`](../docs/circuit.svg) shows these
+Servo D13, LEDs D2 (through the TIP120), sound trigger GPIO17 (one trigger only),
+accelerometer SDA D21 / SCL D22. [`docs/circuit.svg`](../docs/circuit.svg) shows these
 pins; the KiCad main board project predates them and is out of date.
 
 GPIO2 is a boot strapping pin: nothing may pull it high at reset, or the board won't
@@ -36,8 +35,6 @@ enter download mode for flashing.
   D13). `main` hasn't been tested on the PCB since the switch.
 - The servo moving may itself register as a pickup on the accelerometer. If activity
   keeps topping itself up, raise `PICKUP_G`.
-- The ADXL345 wasn't found on the PCB in an earlier test. `main` now prints an I2C
-  scan at boot and tries both addresses (0x53 and 0x1D).
 
 ## Before first power-up
 
