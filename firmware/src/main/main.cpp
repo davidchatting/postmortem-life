@@ -50,19 +50,20 @@ const float BREATH_ACTIVE_S = 3.0;
 // Light: perceived brightness (0-1) of the breath, at rest and fully active
 const float LIGHT_REST = 0.10;
 const float LIGHT_ACTIVE = 1.00;
-const float LIGHT_FADE_IN_S = 0.8;   // ramps up before the breath...
+const float LIGHT_FADE_IN_S = 0.8;   // ramps up after the breath...
 const float LIGHT_FADE_OUT_S = 1.2;  // ...and back down after it
+const float LIGHT_DELAY_S = 0.1;     // delay before light starts fading in after sound begins
 // Keep below about 0.5 until the boost module has been tested for heat and sag.
 const float LED_MAX_DUTY = 0.5;
 const float LED_GAMMA = 2.2;
 
 // Servo: set these to suit the mechanism BEFORE attaching it, to avoid stalling.
 const float SERVO_ACT_MIN = 0.20;    // below this activity the servo detaches
-const float SERVO_CENTRE = 90.0;
+const float SERVO_CENTRE = 105.0;
 const float SERVO_MIN = 60.0, SERVO_MAX = 120.0;  // hard limits: never driven outside these
-// Degrees either side of centre, at rest and fully active: the top of the swing
-// (centre + swing) on each breath, the bottom (centre - swing) halfway between.
+// Degrees either side of centre: swings down from the peak on each breath.
 const float SERVO_REST_SWING = 3.0, SERVO_ACTIVE_SWING = 10.0;
+const float SERVO_MOVE_TIME_S = 0.3;  // time to swing or return to centre
 const int SERVO_MIN_US = 544, SERVO_MAX_US = 2400;  // ESP32Servo's 0 and 180 degrees
 
 // Sound: the trigger is held low for the length of the sample, or until just
@@ -70,6 +71,8 @@ const int SERVO_MIN_US = 544, SERVO_MAX_US = 2400;  // ESP32Servo's 0 and 180 de
 const float SOUND_ACT_MIN = 0.0;     // no sound on breaths below this activity
 const uint32_t SOUND_MS = 3000;      // the sample is three seconds long
 const uint32_t SOUND_GAP_MS = 100;   // released this long before the next breath, so it retriggers
+const float SERVO_START_DELAY_S = 0.1;    // when to start servo after sound starts
+const float LIGHT_START_DELAY_S = 0.6;    // when to start light after sound starts (after servo finishes)
 
 // Pickup: how big a bump counts, in g. Raise it if the creature's own servo
 // sets it off; watch "pickup" on the serial monitor to choose a value.
@@ -238,15 +241,33 @@ static void writeLed(float level) {
   led.writeScaled(pow(level, LED_GAMMA) * LED_MAX_DUTY);
 }
 
-// A pulse that peaks on the breath: fades in over the end of one period and out
-// over the start of the next.
+// A pulse that starts after the servo finishes moving.
+// Timing: starts after LIGHT_START_DELAY_S and fades in and out.
 static void driveLight() {
+  static uint32_t soundStartTime = 0;
+  
+  // Track when sound/breath starts
+  if (breathNow) {
+    soundStartTime = now;
+  }
+  
+  // Don't light until light start delay has passed
+  float elapsedSinceSound = (now - soundStartTime) / 1000.0f;
+  if (elapsedSinceSound < LIGHT_START_DELAY_S) {
+    writeLed(0);
+    return;
+  }
+  
   float period = breathPeriodS();
   float sinceS = breathPhase * period, untilS = period - sinceS;
   float fadeIn = min(LIGHT_FADE_IN_S, period / 2), fadeOut = min(LIGHT_FADE_OUT_S, period / 2);
   float pulse = 0;
-  if (untilS < fadeIn) pulse = 1 - untilS / fadeIn;
-  else if (sinceS < fadeOut) pulse = 1 - sinceS / fadeOut;
+  float delayedSinceS = sinceS - LIGHT_DELAY_S;
+  if (delayedSinceS >= 0 && delayedSinceS < fadeIn) {
+    pulse = delayedSinceS / fadeIn;
+  } else if (delayedSinceS >= fadeIn && sinceS < fadeOut) {
+    pulse = 1 - (sinceS - fadeIn) / (fadeOut - fadeIn);
+  }
   pulse = 0.5f - 0.5f * cos(PI * pulse);  // ease in and out
   writeLed(pulse * mix(LIGHT_REST, LIGHT_ACTIVE, activity));
 }
@@ -256,23 +277,56 @@ static void writeServo(float angle) {
   servo.writeMicroseconds(SERVO_MIN_US + (SERVO_MAX_US - SERVO_MIN_US) * angle / 180.0f);
 }
 
-// At the top of its swing on each breath, at the bottom halfway between. It only
-// attaches or detaches on a breath, so it always stops and starts at the top.
+// Swings to peak on each breath, then detaches at the peak.
+// Timing: starts after SERVO_START_DELAY_S, moves for SERVO_MOVE_TIME_S
 static void driveServo() {
+  static float targetAngle = SERVO_CENTRE;
+  static float currentAngle = SERVO_CENTRE;
+  static float moveStartTime = 0;
+  static bool moving = false;
+  static uint32_t soundStartTime = 0;
+  
   if (breathNow) {
     bool wanted = activity >= SERVO_ACT_MIN;
     if (wanted && !servo.attached()) {
       servo.setPeriodHertz(50);
       servo.attach(PIN_SERVO, SERVO_MIN_US, SERVO_MAX_US);
       Serial.println("servo attached");
-    } else if (!wanted && servo.attached()) {
-      servo.detach();
-      Serial.println("servo detached");
+    }
+    if (servo.attached()) {
+      // Mark when sound starts (breath happens)
+      soundStartTime = now;
+      // Start movement to swing down after delay
+      float swing = mix(SERVO_REST_SWING, SERVO_ACTIVE_SWING, activity);
+      targetAngle = SERVO_CENTRE - swing;
+      moving = true;
+      moveStartTime = now + (uint32_t)(SERVO_START_DELAY_S * 1000);
     }
   }
+  
   if (!servo.attached()) return;
-  float swing = mix(SERVO_REST_SWING, SERVO_ACTIVE_SWING, activity);
-  writeServo(SERVO_CENTRE + swing * cos(TWO_PI * breathPhase));  // top at the breath
+  
+  // Don't move until servo start delay has passed
+  if ((int32_t)(now - moveStartTime) < 0) {
+    writeServo(SERVO_CENTRE);
+    return;
+  }
+  
+  // Move towards peak
+  float elapsedS = (now - moveStartTime) / 1000.0f;
+  if (elapsedS < SERVO_MOVE_TIME_S && moving) {
+    float progress = elapsedS / SERVO_MOVE_TIME_S;
+    currentAngle = SERVO_CENTRE + (targetAngle - SERVO_CENTRE) * progress;
+    writeServo(currentAngle);
+  } else if (moving) {
+    // Reached peak, detach
+    currentAngle = targetAngle;
+    writeServo(currentAngle);
+    servo.detach();
+    Serial.println("servo detached at peak");
+    moving = false;
+    return;
+  }
 }
 
 // The trigger pin is pulled low to play and otherwise left floating. It is held
