@@ -8,9 +8,9 @@ schematics in [`kicad/`](../kicad/).
 | Part | Qty | Ref | Link |
 |---|---|---|---|
 | ELEGOO ESP-WROOM-32 dev board, 30-pin, micro-USB | 3 | U1 | [Ubuy](https://www.ubuy.co.nl/en/productuk/MVNSF5SS0-2pcs-esp-wroom-32-development) |
-| GY-291 ADXL345 accelerometer | 1 | U2 (main) | [RobotShop UK](https://uk.robotshop.com/products/cytron-adxl345-3-axis-accelerometer-breakout-gy-291) |
+| GY-291 ADXL345 accelerometer | 1 | U2 (main, reverse of PCB) | [RobotShop UK](https://uk.robotshop.com/products/cytron-adxl345-3-axis-accelerometer-breakout-gy-291) |
 | Adafruit Audio FX Mini Sound Board | 1 | U3 (main) | [Pimoroni](https://shop.pimoroni.com/products/adafruit-audio-fx-mini-sound-board-wav-ogg-trigger?variant=1107534017), [Adafruit 2342 (2 MB)](https://www.adafruit.com/product/2342), [Adafruit 2341 (16 MB)](https://www.adafruit.com/product/2341) |
-| Hailege PAM8302 2.5 W mono class D amplifier | 1 | U4 (main) | No product link yet. [Adafruit's guide to this design](https://learn.adafruit.com/adafruit-pam8302-mono-2-5w-class-d-audio-amplifier.md?view=all) |
+| Hailege PAM8302 2.5 W mono class D amplifier | 1 | U4 (main, reverse of PCB) | No product link yet. [Adafruit's guide to this design](https://learn.adafruit.com/adafruit-pam8302-mono-2-5w-class-d-audio-amplifier.md?view=all) |
 | MG996R metal gear servo, 180° | 1 | J2 (main) | [The Pi Hut](https://thepihut.com/products/towerpro-servo-motor-mg996r-metal-gear-180) |
 | Adjustable boost module, 22 µH, MT3608 type | 1 | U5 (main) | [Amazon UK](https://www.amazon.co.uk/gp/product/B0C5HXZ6HT/) |
 | Flexible silicone neon-like LED strip, 12 V, 1 m | 1 | J6 (main) | [The Pi Hut](https://thepihut.com/products/flexible-silicone-neon-like-led-strip-1-meter-1), [Adafruit 3860 (red)](https://www.adafruit.com/product/3860) |
