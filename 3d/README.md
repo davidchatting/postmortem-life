@@ -1,6 +1,6 @@
 # 3D models
 
-Printable parts, exported from Fusion 360 as binary STL in millimetres. The folders match
+Printable parts, designed in Fusion 360, as binary STL in millimetres. The folders match
 the `main` and `node` builds in [`firmware/`](../firmware/) and [`kicad/`](../kicad/).
 
 ## `main/`: inside the techno-flesh form
@@ -22,5 +22,13 @@ the `main` and `node` builds in [`firmware/`](../firmware/) and [`kicad/`](../ki
 ## Adding parts
 
 Name files `<assembly>-<part>.stl` or `<part>.stl` inside the assembly's folder, in
-lowercase with hyphens. Keep versions in git rather than in file names. Put Fusion 360
-sources (`.f3d`) next to their STL with the same name.
+lowercase with hyphens. Keep versions in git rather than in file names.
+
+Where possible, add the part as STEP (Fusion 360: File > Export > STEP) rather than STL.
+On every push the [STEP to STL](../.github/workflows/step2stl.yml) workflow converts
+each `.step` under `3d/` to an `.stl` of the same name next to it, using
+[`scripts/step2stl.py`](../scripts/step2stl.py), and commits it. Don't edit those STLs
+by hand, because the next run overwrites them. STLs without a STEP file are left alone.
+After pushing a STEP, `git pull` to get the generated STL.
+
+Fusion 360 sources (`.f3d`) can go next to their STEP with the same name.
