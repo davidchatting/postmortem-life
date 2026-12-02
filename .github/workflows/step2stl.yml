@@ -1,11 +1,11 @@
-# Regenerates the STL next to every STEP file under 3d/ and commits any changes.
+# Regenerates the STL next to every STEP file under fabrication/3d/ and commits any changes.
 # STLs without a STEP file are left alone.
 name: STEP to STL
 
 on:
   push:
     branches: [main]
-    paths: ["3d/**/*.step", "3d/**/*.stp", "scripts/step2stl.py", ".github/workflows/step2stl.yml"]
+    paths: ["fabrication/3d/**/*.step", "fabrication/3d/**/*.stp", "fabrication/step2stl.py", ".github/workflows/step2stl.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,10 +26,10 @@ jobs:
           cache: pip
           cache-dependency-path: .github/workflows/step2stl.yml
       - run: pip install cadquery==2.5.2
-      - run: python scripts/step2stl.py
+      - run: python fabrication/step2stl.py
       - name: Commit changed STLs
         run: |
-          git add -A 3d
+          git add -A fabrication/3d
           if git diff --cached --quiet; then echo "No STL changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

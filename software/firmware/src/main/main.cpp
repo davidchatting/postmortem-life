@@ -1,4 +1,4 @@
-// postmortem-life: the creature breathes, and how fast it breathes depends on
+// postmortem-life: the wearable breathes, and how fast it breathes depends on
 // how active it is.
 //
 // Activity runs from 0 (at rest) to 1 (fully active).
@@ -6,7 +6,7 @@
 //            picked up raises it more, above that cap, and makes it breathe
 //            at once. It fades away on its own over time.
 //   Breath:  activity sets the time between breaths. At the end of each period
-//            the creature breathes:
+//            the wearable breathes:
 //              light  fades in and out, dim at rest, brighter when active;
 //              servo  reaches the top of its swing (only above a minimum
 //                     activity; otherwise it is detached and still);
@@ -74,7 +74,7 @@ const uint32_t SOUND_GAP_MS = 100;   // released this long before the next breat
 const float SERVO_START_DELAY_S = 0.1;    // when to start servo after sound starts
 const float LIGHT_START_DELAY_S = 0.6;    // when to start light after sound starts (after servo finishes)
 
-// Pickup: how big a bump counts, in g. Raise it if the creature's own servo
+// Pickup: how big a bump counts, in g. Raise it if the wearable's own servo
 // sets it off; watch "pickup" on the serial monitor to choose a value.
 const float PICKUP_G = 0.15;
 const uint32_t PICKUP_COOLDOWN_MS = 3000;  // one pickup counts once
@@ -377,7 +377,7 @@ void setup() {
   }
 
   espNowBegin();
-  Serial.println("creature running");
+  Serial.println("wearable running");
 }
 
 void loop() {

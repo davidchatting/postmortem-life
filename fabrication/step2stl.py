@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Convert STEP files to binary STL, writing each next to its source.
 
-    python scripts/step2stl.py 3d/main/rib-pusher.step ...
-    python scripts/step2stl.py            # every .step / .stp under 3d/
+    python fabrication/step2stl.py fabrication/3d/main/rib-pusher.step ...
+    python fabrication/step2stl.py         # every .step / .stp under fabrication/3d/
 """
 import sys
 from pathlib import Path
@@ -24,7 +24,7 @@ def convert(step: Path) -> Path:
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parent
     paths = [Path(p) for p in sys.argv[1:]] or sorted(
         p for p in (root / "3d").rglob("*") if p.suffix.lower() in (".step", ".stp"))
     for p in paths:

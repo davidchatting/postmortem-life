@@ -1,4 +1,4 @@
-// PIR sensor node: broadcasts motion to the creature over ESP-NOW.
+// PIR sensor node: broadcasts motion to the wearable over ESP-NOW.
 #include <Arduino.h>
 #include <WiFi.h>
 #include <esp_now.h>

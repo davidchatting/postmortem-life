@@ -7,4 +7,4 @@ fp-info-cache
 \#auto_saved_files\#
 _autosave-*
 ~*.lck
-/firmware/.vscode
+/software/firmware/.vscode

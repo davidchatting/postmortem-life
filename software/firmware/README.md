@@ -1,4 +1,4 @@
-# Techno-flesh form firmware
+# Firmware
 
 An illusion of life from movement, sound and light. The main board keeps an activity
 level from 0 (rest) to 1 (active). Presence at a PIR node raises it a little, being
@@ -10,34 +10,31 @@ it to centre. Below a minimum activity the servo stays detached. After
 `LIGHT_START_DELAY_S` the LEDs pulse, brighter when more active.
 
 ```
-pio run -e main -t upload    # the techno-flesh form
+pio run -e main -t upload    # the wearable
 pio run -e node -t upload    # each of the two PIR sensor nodes
 pio device monitor           # logs: activity, breath period, bump sizes
 ```
 
 | Build | Board | What it does |
 |---|---|---|
-| `main` | main | The techno-flesh form: breathes faster with presence and pickup |
+| `main` | main | The wearable: breathes faster with presence and pickup |
 | `node` | PIR nodes | Broadcasts motion over ESP-NOW (ignores the PIR for 60 s after power-up); onboard LED blinks during warm-up, then shows the PIR output |
 
 ## Pins on the main board PCB
 
-Servo D13, LEDs D2 (through the TIP120), sound trigger GPIO17 (one trigger only).
-The accelerometer is assumed to be on SDA D21 / SCL D22, from the old schematic, and
-hasn't been confirmed on the PCB. The KiCad main board project and `docs/circuit.svg`
-predate the PCB pin changes and are out of date.
+Servo D13, LEDs D2 (through the TIP120), sound trigger GPIO17 (one trigger only),
+accelerometer SDA D21 / SCL D22. [`electronics/circuit.svg`](../../electronics/circuit.svg) shows these
+pins; the KiCad main board project predates them and is out of date.
 
 GPIO2 is a boot strapping pin: nothing may pull it high at reset, or the board won't
 enter download mode for flashing.
 
 ## Open issues
 
-- The servo is driven with ESP32Servo (544-2400 us, as in a test sketch that worked on
-  D13). `main` hasn't been tested on the PCB since the switch.
 - The servo moving may itself register as a pickup on the accelerometer. If activity
   keeps topping itself up, raise `PICKUP_G`.
-- The ADXL345 wasn't found on the PCB in an earlier test. `main` now prints an I2C
-  scan at boot and tries both addresses (0x53 and 0x1D).
+- The light flashes rather than fading in and out on each breath
+  ([#1](https://github.com/davidchatting/postmortem-life/issues/1)).
 
 ## Before first power-up
 
@@ -45,11 +42,11 @@ enter download mode for flashing.
 2. Disconnect the servo from its mechanism, then set `SERVO_CENTRE`, `SERVO_MIN` and
    `SERVO_MAX` in `src/main/main.cpp` so it can't reach a hard stop. Every servo
    position is clamped to `SERVO_MIN`-`SERVO_MAX`.
-3. Copy the breath sound (three seconds, [`sound/T00HOLDL.WAV`](../sound/)) to the sound
-   board over its USB port as `T00HOLDL.WAV`, on the trigger wired to GPIO17. The `HOLDL` (hold to play) name
-   matters: on breaths shorter than the sample the trigger is released just before
-   the next breath, which only cuts the sound short in hold mode. A plain `T00.WAV`
-   always plays to the end.
+3. Copy the breath sound (three seconds, [`software/sound/T00HOLDL.WAV`](../sound/))
+   to the sound board over its USB port as `T00HOLDL.WAV`, on the trigger wired to
+   GPIO17. The `HOLDL` (hold to play) name matters: on breaths shorter than the sample
+   the trigger is released just before the next breath, which only cuts the sound
+   short in hold mode. A plain `T00.WAV` always plays to the end.
 
 ## Tuning
 
