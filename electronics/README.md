@@ -5,7 +5,7 @@
 - [`parts.md`](parts.md): parts list with suppliers.
 - [`kicad/main/`](kicad/main/): final main board design (KiCad 9 project `postmortem-life-main`):
   schematic, 70 × 55 mm PCB, and the Gerber and drill files sent to JLCPCB
-  ([`jlcpcb/`](kicad/main/jlcpcb/), zipped as [`jlcpcb.zip`](kicad/main/jlcpcb.zip)).
+  ([`jlcpcb.zip`](kicad/main/jlcpcb.zip)).
   The ADXL345, PAM8302 and USB-C PD trigger sit on the reverse of the board.
 - [`kicad/node/`](kicad/node/): PIR sensor node schematic, built twice.
 - [`kicad/lib/`](kicad/lib/): custom KiCad symbols and footprints for the modules, used

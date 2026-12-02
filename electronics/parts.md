@@ -8,7 +8,7 @@ final PCB design in [`kicad/main/`](kicad/main/); node references match
 
 | Part | Qty | Ref | Link |
 |---|---|---|---|
-| Main board PCB, 70 × 55 mm, two layers | 1 | Main | Gerbers and drill files in [`kicad/main/jlcpcb/`](kicad/main/jlcpcb/) (zipped as [`jlcpcb.zip`](kicad/main/jlcpcb.zip)), made by JLCPCB |
+| Main board PCB, 70 × 55 mm, two layers | 1 | Main | Gerber and drill files in [`kicad/main/jlcpcb.zip`](kicad/main/jlcpcb.zip), made by JLCPCB |
 | M3 mounting hole with 10 mm spacer | 2 | H1, H2 (main) | |
 
 ## Modules
