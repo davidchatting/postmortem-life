@@ -3,7 +3,7 @@
 - [`circuit.svg`](circuit.svg): wired circuit diagram of the main board and a sensor
   node, drawn from the final PCB design and matching the firmware.
 - [`parts.md`](parts.md): parts list with suppliers.
-- [`kicad/main/`](kicad/main/): final main board design (KiCad 9 project `tuesday`):
+- [`kicad/main/`](kicad/main/): final main board design (KiCad 9 project `postmortem-life-main`):
   schematic, 70 × 55 mm PCB, and the Gerber and drill files sent to JLCPCB
   ([`jlcpcb/`](kicad/main/jlcpcb/), zipped as [`jlcpcb.zip`](kicad/main/jlcpcb.zip)).
   The ADXL345, PAM8302 and USB-C PD trigger sit on the reverse of the board.

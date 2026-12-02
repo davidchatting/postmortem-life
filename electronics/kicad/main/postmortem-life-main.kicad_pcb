@@ -187,7 +187,7 @@
 		)
 		(path "/15a981ef-57a0-4a4c-a86f-a2ce0262a819")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -7.239 -1.27)
@@ -532,7 +532,7 @@
 		(property ki_fp_filters "TO?220*")
 		(path "/03514f21-a544-443f-9363-6f36e93bd6b7")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 7.65 -3.26)
@@ -767,7 +767,7 @@
 			)
 		)
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_circle
 			(center 0 0)
@@ -942,7 +942,7 @@
 		)
 		(path "/8a2b591c-6615-495a-afb1-ba73325576a4")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -2.76 -12.31)
@@ -1132,7 +1132,7 @@
 		)
 		(path "/c27aefce-fcbb-4ed6-878c-c563ec755e90")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 5.37 4.62)
@@ -1488,7 +1488,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/f625c7b3-c30b-4cc3-a281-90089319a206")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 0.62 0.92)
@@ -1651,7 +1651,7 @@
 		(property ki_fp_filters "CP_*")
 		(path "/f2adad40-0312-4b27-a1fc-f792d391736d")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 3.85 -0.283)
@@ -3005,7 +3005,7 @@
 			)
 		)
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_circle
 			(center 0 0)
@@ -3176,7 +3176,7 @@
 		)
 		(path "/2b2feadc-4f0e-4c9a-b000-921cae45c629")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 27.003071 -8.494881)
@@ -6025,7 +6025,7 @@
 		)
 		(path "/8cc0d685-9dd8-43bd-a710-4515467e6a07")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 6.35 -1.27)
@@ -6230,7 +6230,7 @@
 		(property ki_fp_filters "CP_*")
 		(path "/71a4bad2-3b94-435d-978e-0c53bde53368")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 3.85 -0.283)
@@ -7588,7 +7588,7 @@
 		)
 		(path "/99408d55-c579-43be-8b1a-cf8d4d14fefd")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -0.98 1.15)
@@ -7797,7 +7797,7 @@
 		)
 		(path "/bf79cc6c-6a31-456f-ae95-eb58508bddaf")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -2.9 12.63)
@@ -7959,7 +7959,7 @@
 		)
 		(path "/3ce146fc-e87c-4c46-a305-0387f20cc1c2")
 		(sheetname "/")
-		(sheetfile "tuesday.kicad_sch")
+		(sheetfile "postmortem-life-main.kicad_sch")
 		(attr through_hole)
 		(fp_rect
 			(start -24.8 3.73)

@@ -4159,7 +4159,7 @@
 			)
 		)
 		(instances
-			(project "tuesday"
+			(project "postmortem-life-main"
 				(path "/be51062c-b7d8-40c4-99ea-5b7b3a44c56d"
 					(reference "H1")
 					(unit 1)
@@ -4223,7 +4223,7 @@
 			)
 		)
 		(instances
-			(project "tuesday"
+			(project "postmortem-life-main"
 				(path "/be51062c-b7d8-40c4-99ea-5b7b3a44c56d"
 					(reference "H2")
 					(unit 1)
