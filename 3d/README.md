@@ -1,12 +1,26 @@
 # 3D models
 
-Models for the techno-flesh form's body, servo mechanism and enclosures.
+Printable parts, exported from Fusion 360 as binary STL in millimetres. The folders match
+the `main` and `node` builds in [`firmware/`](../firmware/) and [`kicad/`](../kicad/).
 
-Suggested layout, one folder per part:
+## `main/`: inside the techno-flesh form
 
-```
-3d/<part>/
-  <part>.stl      ready to print
-  <part>.step     or the source file (Fusion, OpenSCAD, ...)
-  README.md       what it is, material, print settings, how it fits
-```
+| File | Size (mm) | What it is |
+|---|---|---|
+| [`main-housing.stl`](main/main-housing.stl) | 76 × 63 × 49 | Holds the main board electronics and the speaker |
+| [`main-lid.stl`](main/main-lid.stl) | 80 × 74 × 23 | Lid for the housing |
+| [`speaker-grill.stl`](main/speaker-grill.stl) | 70 × 31 × 4 | Protects the speaker; four M3 holes |
+| [`rib-pusher.stl`](main/rib-pusher.stl) | 110 × 60 × 60 | Bulb on the servo that pushes the rib cage from the inside, so the form breathes |
+
+## `node/`: PIR sensor node enclosure (print two)
+
+| File | Size (mm) | What it is |
+|---|---|---|
+| [`node-front.stl`](node/node-front.stl) | 60 × 60 × 32 | Front with a 23 mm hole for the PIR dome, and corner posts |
+| [`node-back.stl`](node/node-back.stl) | 60 × 60 × 2 | Back plate |
+
+## Adding parts
+
+Name files `<assembly>-<part>.stl` or `<part>.stl` inside the assembly's folder, in
+lowercase with hyphens. Keep versions in git rather than in file names. Put Fusion 360
+sources (`.f3d`) next to their STL with the same name.
