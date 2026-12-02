@@ -8,3 +8,5 @@
   ([`jlcpcb/`](kicad/main/jlcpcb/), zipped as [`jlcpcb.zip`](kicad/main/jlcpcb.zip)).
   The ADXL345, PAM8302 and USB-C PD trigger sit on the reverse of the board.
 - [`kicad/node/`](kicad/node/): PIR sensor node schematic, built twice.
+- [`kicad/lib/`](kicad/lib/): custom KiCad symbols and footprints for the modules, used
+  by the main board project.

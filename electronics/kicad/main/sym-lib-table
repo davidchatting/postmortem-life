@@ -1,0 +1,10 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Adafruit_AudioFX_Mini")(type "KiCad")(uri "${KIPRJMOD}/../lib/Adafruit_AudioFX_Mini.kicad_sym")(options "")(descr "postmortem-life parts"))
+  (lib (name "ESP32_DevKit_30P")(type "KiCad")(uri "${KIPRJMOD}/../lib/ESP32_DevKit_30P.kicad_sym")(options "")(descr "postmortem-life parts"))
+  (lib (name "FQP30N06L")(type "KiCad")(uri "${KIPRJMOD}/../lib/FQP30N06L.kicad_sym")(options "")(descr "postmortem-life parts"))
+  (lib (name "GY-291_ADXL345")(type "KiCad")(uri "${KIPRJMOD}/../lib/GY-291_ADXL345.kicad_sym")(options "")(descr "postmortem-life parts"))
+  (lib (name "MT3608_Boost")(type "KiCad")(uri "${KIPRJMOD}/../lib/MT3608_Boost.kicad_sym")(options "")(descr "postmortem-life parts"))
+  (lib (name "PAM8302")(type "KiCad")(uri "${KIPRJMOD}/../lib/PAM8302.kicad_sym")(options "")(descr "postmortem-life parts"))
+  (lib (name "USB-C_PD_Trigger")(type "KiCad")(uri "${KIPRJMOD}/../lib/USB-C_PD_Trigger.kicad_sym")(options "")(descr "postmortem-life parts"))
+)
