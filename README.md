@@ -41,7 +41,7 @@ fades back to rest over a few minutes.
 | [`kicad/node/`](kicad/node/) | PIR sensor node schematic, built twice. Each node runs from a USB adapter. |
 | [`docs/parts.md`](docs/parts.md) | Parts list with suppliers. |
 | [`docs/circuit.svg`](docs/circuit.svg) | Wired circuit diagram of the main board and a sensor node. |
-| [`3d/`](3d/) | 3D models: the body, servo mechanism and enclosures (to be added). |
+| [`3d/`](3d/) | 3D models: the main housing, speaker grill and rib pusher, and the PIR node enclosures. |
 | [`docs/photos/`](docs/photos/) | Photos of the form and installation (to be added). |
 
 The KiCad main board project and `docs/circuit.svg` are out of date. The built PCB moved
