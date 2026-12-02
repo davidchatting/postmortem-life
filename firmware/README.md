@@ -31,10 +31,10 @@ enter download mode for flashing.
 
 ## Open issues
 
-- The servo is driven with ESP32Servo (544-2400 us, as in a test sketch that worked on
-  D13). `main` hasn't been tested on the PCB since the switch.
 - The servo moving may itself register as a pickup on the accelerometer. If activity
   keeps topping itself up, raise `PICKUP_G`.
+- The light flashes rather than fading in and out on each breath
+  ([#1](https://github.com/davidchatting/postmortem-life/issues/1)).
 
 ## Before first power-up
 
