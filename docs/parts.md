@@ -41,7 +41,8 @@ schematics in [`kicad/`](../kicad/).
 
 | Part | Qty | Ref | Link |
 |---|---|---|---|
-| USB power bank, 5 V at 3 A or more from one port | 1 | J1 (main) | Not chosen yet |
+| USB-C power input module, 5 V, in the housing below the PCB | 1 | 5 V input (main) | Model not recorded yet |
+| USB-C power supply, 5 V at 3 A or more | 1 | Main board | Not recorded yet |
 | Micro-USB power adapter, 5 V | 2 | Sensor nodes | [The Pi Hut power supplies](https://thepihut.com/collections/raspberry-pi-power-supplies) |
 | Small 8 Ω speaker | 1 | Wired to the U4 terminal | Reusing one of an existing stereo pair |
 

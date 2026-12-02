@@ -19,7 +19,8 @@ activity, which fades back to rest over a few minutes.
 ```
  PIR node ──┐  ESP-NOW                       ┌── servo (MG996R) + rib pusher: the rib cage rises
  PIR node ──┴──────────►  main board (ESP32) ─┼── sound board + amplifier + speaker: the breath
-              accelerometer (ADXL345) ──►     └── 12 V LED strip (via TIP120): the glow
+              accelerometer (ADXL345) ──►     └── 12 V LED strip (via TIP120 and boost): the glow
+              USB-C 5 V input ──►
 ```
 
 ## Repository
