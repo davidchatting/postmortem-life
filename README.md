@@ -30,13 +30,6 @@ activity, which fades back to rest over a few minutes.
 | [`electronics/`](electronics/) | [`circuit.svg`](electronics/circuit.svg): wired circuit diagram of the main board and a sensor node. [`parts.md`](electronics/parts.md): parts list with suppliers. [`kicad/`](electronics/kicad/): the final main board schematic, PCB and JLCPCB fabrication files, and the PIR sensor node schematic (KiCad 9). |
 | [`fabrication/`](fabrication/) | [`3d/`](fabrication/3d/): 3D models of the main housing, speaker grill and rib pusher, and the PIR node enclosures, with STLs made from STEP files. [`photos/`](fabrication/photos/): photos of the build. |
 
-The circuit diagram below is drawn from the final main board design in
-[`electronics/kicad/main/`](electronics/kicad/main/) and matches the firmware.
-
-## Circuit
-
-![Circuit diagram of the main board and sensor node, with every connection drawn as a wire](electronics/circuit.svg)
-
 ## Credits
 
 - **Artists:** Stacey Pitsillides and Ellen Sampson

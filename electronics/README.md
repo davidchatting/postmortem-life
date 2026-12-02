@@ -10,3 +10,10 @@
 - [`kicad/node/`](kicad/node/): PIR sensor node schematic, built twice.
 - [`kicad/lib/`](kicad/lib/): custom KiCad symbols and footprints for the modules, used
   by the main board project.
+
+## Circuit
+
+Drawn from the final main board design in [`kicad/main/`](kicad/main/); it matches the
+firmware.
+
+![Circuit diagram of the main board and sensor node, with every connection drawn as a wire](circuit.svg)
