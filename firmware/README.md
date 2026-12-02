@@ -3,9 +3,11 @@
 An illusion of life from movement, sound and light. The main board keeps an activity
 level from 0 (rest) to 1 (active). Presence at a PIR node raises it a little, being
 picked up raises it more, and it fades over time. Activity sets the time between
-breaths. On each breath the LEDs fade in and out (brighter when more active), the
-sound plays, and above a minimum activity the servo reaches the top of its swing;
-below that the servo is detached.
+breaths. Each breath is a short sequence that starts with the sound. After
+`SERVO_START_DELAY_S` the servo swings away from `SERVO_CENTRE` over `SERVO_MOVE_TIME_S`
+(further when more active), then detaches and holds there until the next breath returns
+it to centre. Below a minimum activity the servo stays detached. After
+`LIGHT_START_DELAY_S` the LEDs pulse, brighter when more active.
 
 ```
 pio run -e main -t upload    # the creature
@@ -59,9 +61,14 @@ Everything is in the Tuning section at the top of `src/main/main.cpp`.
   always reaches at least the second, and also makes it breathe at once, so being
   picked up always looks different from someone walking past.
 - `BREATH_REST_S`, `BREATH_ACTIVE_S`: time between breaths at rest and fully active.
-- `LIGHT_REST`, `LIGHT_ACTIVE`, `LIGHT_FADE_IN_S`, `LIGHT_FADE_OUT_S`: the light pulse.
+- `LIGHT_REST`, `LIGHT_ACTIVE`, `LIGHT_FADE_IN_S`, `LIGHT_FADE_OUT_S`, `LIGHT_DELAY_S`:
+  the light pulse.
+- `SERVO_START_DELAY_S`, `LIGHT_START_DELAY_S`: when the servo and the light start after
+  the sound, on each breath.
+- `SERVO_MOVE_TIME_S`: how long the servo takes to swing.
 - `SERVO_ACT_MIN`: the servo detaches below this activity.
-- `SERVO_REST_SWING`, `SERVO_ACTIVE_SWING`: degrees either side of `SERVO_CENTRE`.
+- `SERVO_REST_SWING`, `SERVO_ACTIVE_SWING`: degrees the servo swings from `SERVO_CENTRE`
+  on each breath.
 - `SOUND_ACT_MIN`, `SOUND_MS`, `SOUND_GAP_MS`: which breaths get the sound, the
   sample length, and how long before the next breath the trigger is released.
 - `PICKUP_G`: bump size that counts as a pickup.
