@@ -30,7 +30,7 @@ final PCB design in [`kicad/main/`](kicad/main/); node references match
 | Part | Qty | Ref | Link |
 |---|---|---|---|
 | FQP30N06L logic-level N-channel MOSFET, TO-220 | 1 | Q2 (main) | [onsemi datasheet](https://www.onsemi.com/download/data-sheet/pdf/fqp30n06l-d.pdf) |
-| Axial resistor, 0.25 W (gate resistor; value not recorded in the schematic) | 1 | R1 (main) | |
+| 100 Ω axial resistor, 0.25 W (brown-black-brown), MOSFET gate | 1 | R1 (main) | |
 | Electrolytic capacitor, radial, 5 mm, 2.5 mm lead spacing, across 5 V (value not recorded) | 1 | C1 (main) | |
 | Electrolytic capacitor, radial, 5 mm, 2.5 mm lead spacing, across 12 V, rated 25 V or more (value not recorded) | 1 | C2 (main) | |
 
