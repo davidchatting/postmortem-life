@@ -24,8 +24,8 @@ pio device monitor           # logs: activity, breath period, bump sizes
 
 Servo D13, LEDs D2 (through the TIP120), sound trigger GPIO17 (one trigger only).
 The accelerometer is assumed to be on SDA D21 / SCL D22, from the old schematic, and
-hasn't been confirmed on the PCB. The KiCad main board project and `docs/circuit.svg`
-predate the PCB pin changes and are out of date.
+hasn't been confirmed on the PCB. [`docs/circuit.svg`](../docs/circuit.svg) shows these
+pins; the KiCad main board project predates them and is out of date.
 
 GPIO2 is a boot strapping pin: nothing may pull it high at reset, or the board won't
 enter download mode for flashing.

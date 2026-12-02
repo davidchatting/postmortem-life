@@ -35,9 +35,9 @@ activity, which fades back to rest over a few minutes.
 | [`3d/`](3d/) | 3D models: the main housing, speaker grill and rib pusher, and the PIR node enclosures. |
 | [`docs/photos/`](docs/photos/) | Photos of the build. |
 
-The KiCad main board project and `docs/circuit.svg` are out of date. The built PCB moved
-the servo to D13, the LEDs to D2 and the sound trigger to GPIO17; the firmware has the
-current pins.
+The circuit diagram below matches the built PCB and the firmware. The KiCad main board
+project is out of date: the built PCB moved the servo to D13, the LEDs to D2 and the
+sound trigger to GPIO17.
 
 ## Circuit
 
