@@ -35,8 +35,7 @@ schematics in [`kicad/`](../kicad/).
 | 1x8 female header, 2.54 mm | 1 | U2 (main) | [Pololu 1018](https://www.pololu.com/product/1018) |
 | 1x5 female header, 2.54 mm | 1 | U4 (main) | [Pololu 1015](https://www.pololu.com/product/1015) |
 | 1x3 female header, 2.54 mm | 2 | J1 (node) | [Pololu 1013](https://www.pololu.com/product/1013) |
-| Male pin header strip, 2.54 mm, break to 1x3 and 1x2 | 1 | J2, JP1 (main) | [Pimoroni](https://shop.pimoroni.com/products/break-away-headers) |
-| 2.54 mm shorting jumper | 1 | JP1 (main) | [The Pi Hut (25-pack)](https://thepihut.com/products/2-54mm-shorting-jumpers-25-pack) |
+| Male pin header, 1x3, 2.54 mm | 1 | J2 (main) | [Pimoroni](https://shop.pimoroni.com/products/break-away-headers) |
 
 ## Power and speaker
 
