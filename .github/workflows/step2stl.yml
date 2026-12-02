@@ -1,0 +1,38 @@
+# Regenerates the STL next to every STEP file under 3d/ and commits any changes.
+# STLs without a STEP file are left alone.
+name: STEP to STL
+
+on:
+  push:
+    branches: [main]
+    paths: ["3d/**/*.step", "3d/**/*.stp", "scripts/step2stl.py", ".github/workflows/step2stl.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: step2stl
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/step2stl.yml
+      - run: pip install cadquery==2.5.2
+      - run: python scripts/step2stl.py
+      - name: Commit changed STLs
+        run: |
+          git add -A 3d
+          if git diff --cached --quiet; then echo "No STL changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate STL from STEP"
+          git pull --rebase
+          git push
