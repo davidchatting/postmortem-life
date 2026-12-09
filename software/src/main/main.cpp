@@ -52,7 +52,6 @@ const float LIGHT_REST = 0.10;
 const float LIGHT_ACTIVE = 1.00;
 const float LIGHT_FADE_IN_S = 0.2;   // ramps up after the breath...
 const float LIGHT_FADE_OUT_S = 0.5;  // ...and back down after it
-const float LIGHT_DELAY_S = 0.1;     // delay before light starts fading in after sound begins
 // Keep below about 0.5 until the boost module has been tested for heat and sag.
 const float LED_MAX_DUTY = 0.5;
 const float LED_GAMMA = 2.2;
@@ -62,7 +61,7 @@ const float SERVO_ACT_MIN = 0.20;    // below this activity the servo detaches
 const float SERVO_CENTRE = 85.0;
 const float SERVO_MIN = 75.0, SERVO_MAX = 120.0;  // hard limits: never driven outside these
 // Degrees either side of centre: swings up from the peak on each breath.
-const float SERVO_REST_SWING = 10, SERVO_ACTIVE_SWING = 30.0;
+const float SERVO_REST_SWING = 10, SERVO_ACTIVE_SWING = 20.0;
 const float SERVO_MOVE_TIME_S = 0.3;  // time to swing or return to centre
 const int SERVO_MIN_US = 544, SERVO_MAX_US = 2400;  // ESP32Servo's 0 and 180 degrees
 
@@ -306,7 +305,6 @@ static void driveServo() {
   static float currentAngle = SERVO_CENTRE;
   static float moveStartTime = 0;
   static bool swingOut = false;  // true when swinging out, false when returning
-  static uint32_t soundStartTime = 0;
   
   if (breathNow) {
     bool wanted = activity >= SERVO_ACT_MIN;
@@ -316,8 +314,6 @@ static void driveServo() {
       Serial.println("servo attached");
     }
     if (servo.attached()) {
-      // Mark when sound starts (breath happens)
-      soundStartTime = now;
       // Start movement to swing up after delay
       float swing = mix(SERVO_REST_SWING, SERVO_ACTIVE_SWING, activity);
       targetAngle = SERVO_CENTRE + swing;
